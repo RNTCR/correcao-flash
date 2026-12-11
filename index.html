@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -38,6 +38,7 @@
   button, input, select, textarea { font-family: inherit; touch-action: manipulation; }
   button { cursor: pointer; }
 
+
   /* Topbar */
   .topbar {
     position: sticky; top: 0; z-index: 60;
@@ -69,6 +70,7 @@
     font-weight: 800; font-size: 13px;
   }
 
+
   /* Layout */
   .container { max-width: 720px; margin: 0 auto; padding: 12px; }
   .banner-warn {
@@ -95,6 +97,7 @@
   .card-title { margin: 0; font-size: 16px; font-weight: 800; color: var(--forest); }
   .card-desc { margin: 0 0 10px 0; font-size: 12.5px; color: var(--muted); }
 
+
   /* Exam Model Selector */
   .model-selector {
     display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px;
@@ -115,6 +118,7 @@
   .model-opt .m-title { font-size: 13.5px; font-weight: 900; color: var(--forest); display: block; }
   .model-opt .m-sub { font-size: 11px; color: var(--muted); display: block; margin-top: 2px; }
 
+
   /* Buttons */
   .btn {
     border: none; border-radius: 10px; padding: 10px 14px;
@@ -134,6 +138,7 @@
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
 
+
   /* Mode Switcher */
   .mode-tabs {
     display: grid; grid-template-columns: 1fr 1fr 1fr;
@@ -147,6 +152,7 @@
     background: #ffffff; color: var(--forest); box-shadow: 0 1px 4px rgba(6, 78, 59, 0.14);
   }
 
+
   /* Inputs */
   input[type="text"], select, textarea {
     width: 100%; border: 1.5px solid #bbf7d0; border-radius: 10px;
@@ -155,23 +161,30 @@
   input:focus, select:focus, textarea:focus { outline: none; border-color: var(--emerald); }
   label.field-label { display: block; font-size: 12px; font-weight: 700; color: var(--forest-mid); margin-bottom: 4px; }
 
+
   /* Answer Key Grid */
   .disc-group { border: 1px solid #bbf7d0; border-radius: 12px; padding: 10px; margin-bottom: 10px; background: #f7fdf9; }
   .disc-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
   .disc-name { font-size: 13px; font-weight: 800; color: var(--forest); }
   .disc-tag { font-size: 11px; font-weight: 700; color: var(--forest-mid); background: #d1fae5; padding: 2px 8px; border-radius: 999px; }
-  .q-row { display: flex; align-items: center; justify-content: space-between; padding: 5px 0; border-top: 1px dashed #d1fae5; }
+  .q-row { display: flex; align-items: center; justify-content: space-between; padding: 5px 0; border-top: 1px dashed #d1fae5; gap: 6px; }
   .q-row:first-of-type { border-top: none; }
-  .q-num { font-weight: 800; font-size: 13px; color: var(--forest); width: 46px; }
-  .opt-group { display: flex; gap: 6px; }
+  .q-num { font-weight: 800; font-size: 13px; color: var(--forest); width: 46px; flex-shrink: 0; }
+  .opt-group { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
   .opt-btn {
-    width: 38px; height: 38px; border-radius: 50%;
+    width: 36px; height: 36px; border-radius: 50%;
     border: 1.5px solid #a7f3d0; background: #fff;
-    font-weight: 800; font-size: 13px; color: var(--forest);
+    font-weight: 800; font-size: 12.5px; color: var(--forest);
     display: inline-flex; align-items: center; justify-content: center;
+  }
+  .opt-btn.anul-btn {
+    width: auto; border-radius: 999px; padding: 0 9px; font-size: 10.5px;
+    border-color: #fcd34d; color: #92400e; background: #fffbeb;
   }
   .opt-btn.selected { background: var(--emerald); border-color: var(--emerald); color: #fff; box-shadow: 0 2px 6px rgba(5,150,105,0.3); }
   .opt-btn.selected-rec { background: var(--forest); border-color: var(--forest); color: #fff; }
+  .opt-btn.selected-anul { background: #d97706; border-color: #d97706; color: #fff; box-shadow: 0 2px 6px rgba(217,119,6,0.28); }
+
 
   /* Live Camera Scanner */
   .live-scanner-box {
@@ -221,6 +234,7 @@
     display: flex; gap: 8px; padding: 8px; background: #052e16;
   }
 
+
   /* Quick Keypad */
   .keypad-box {
     background: #f7fdf9; border: 1.5px solid #a7f3d0; border-radius: 12px; padding: 12px;
@@ -246,6 +260,7 @@
   .key-btn:active { background: var(--emerald); color: #fff; border-color: var(--emerald); }
   .key-btn.blank-key { font-size: 11px; font-weight: 800; color: var(--muted); background: #ecfdf5; }
 
+
   /* OMR Preview */
   .omr-preview-wrap {
     margin-top: 10px; background: #052e16; border-radius: 10px; padding: 8px;
@@ -253,6 +268,7 @@
   }
   .omr-preview-wrap canvas { max-width: 100%; max-height: 320px; border-radius: 6px; cursor: crosshair; }
   .omr-legend { color: #a7f3d0; font-size: 11px; margin-top: 4px; }
+
 
   /* Stats & Student List */
   .stat-card { background: #fff; border: 1px solid #bbf7d0; border-radius: 12px; padding: 10px; text-align: center; }
@@ -274,11 +290,13 @@
   .grade-pill.lock { background: #d1fae5; color: #064e3b; border: 1px solid #6ee7b7; }
   .photo-badge { font-size: 10.5px; font-weight: 800; padding: 2px 6px; border-radius: 5px; background: #d1fae5; color: #065f46; }
 
+
   /* Messages */
   .msg-box { border-radius: 10px; padding: 10px 12px; font-size: 12px; margin-top: 10px; display: none; }
   .msg-ok { background: #ecfdf5; border: 1px solid #6ee7b7; color: #064e3b; }
   .msg-err { background: var(--rose-bg); border: 1px solid #fecaca; color: #991b1b; }
   .msg-info { background: #f0fdf4; border: 1px solid #86efac; color: #14532d; }
+
 
   /* Footer */
   .app-footer {
@@ -288,6 +306,7 @@
     font-weight: 700;
     color: var(--forest-mid);
   }
+
 
   /* Bottom Nav */
   .tab-panel { display: none; }
@@ -307,6 +326,7 @@
   .nav-btn.active { color: var(--forest); background: #d1fae5; }
   .nav-ico { font-size: 17px; line-height: 1.1; }
 
+
   /* Modal */
   .modal-backdrop {
     position: fixed; inset: 0; z-index: 100;
@@ -325,6 +345,7 @@
 </head>
 <body>
 
+
 <header class="topbar">
   <div class="brand">
     <div class="logo-badge">⚡</div>
@@ -339,10 +360,12 @@
   </div>
 </header>
 
+
 <div class="container">
   <div class="banner-warn" id="contentUriBanner">
     <strong>Aviso de abertura local (<code>content://</code>):</strong> Para liberar a <strong>Câmera ao Vivo</strong> e manter fotos e notas salvas permanentemente, hospede este arquivo no GitHub Pages (HTTPS). Enquanto isso, exporte sua planilha Excel ou Backup JSON antes de fechar.
   </div>
+
 
   <!-- ==================== ABA 1: CONFIG ==================== -->
   <section id="tab-config" class="tab-panel active">
@@ -386,6 +409,7 @@
       </div>
     </div>
 
+
     <div class="card">
       <div class="eyebrow">ETAPA 1 • GABARITO PRINCIPAL</div>
       <div class="card-header">
@@ -395,9 +419,10 @@
           <button type="button" class="btn btn-outline btn-sm" onclick="clearKey('pr1')">Limpar</button>
         </div>
       </div>
-      <p class="card-desc" id="keyDescRegular">Toque na alternativa correta (A–E). Teto em 10 acertos (83,3% = 10,0) e mérito de bloco (3/3 = 10,0).</p>
+      <p class="card-desc" id="keyDescRegular">Toque na alternativa correta (A–E) ou ANUL. Teto em 10 acertos (83,3% = 10,0) e mérito de bloco (3/3 = 10,0).</p>
       <div id="keyGridPR1"></div>
     </div>
+
 
     <div class="card">
       <div class="eyebrow">ETAPA 2 • GABARITO DA RECUPERAÇÃO PARALELA</div>
@@ -411,6 +436,7 @@
       <p class="card-desc" id="keyDescRec">Bloqueio automático para notas 10,0, dispensa de optativas em branco e teto proporcional ajustado em 83,3%.</p>
       <div id="keyGridREC"></div>
     </div>
+
 
     <div class="card">
       <div class="eyebrow">ETAPA 3 • CHAMADA DA TURMA</div>
@@ -431,6 +457,7 @@
     </div>
   </section>
 
+
   <!-- ==================== ABA 2: CORREÇÃO REGULAR ==================== -->
   <section id="tab-pr1" class="tab-panel">
     <div class="card card-green">
@@ -440,11 +467,13 @@
         <span class="disc-tag" id="pr1RuleBadge">Teto 10/12 = 10,0</span>
       </div>
 
+
       <div class="mode-tabs">
         <button type="button" class="mode-tab active" id="pr1ModeLiveBtn" onclick="setEntryMode('pr1','live')">⚡ Scanner Vivo</button>
         <button type="button" class="mode-tab" id="pr1ModePhotoBtn" onclick="setEntryMode('pr1','photo')">🖼️ Foto / Galeria</button>
         <button type="button" class="mode-tab" id="pr1ModeKeyBtn" onclick="setEntryMode('pr1','keypad')">⌨️ Toque Rápido</button>
       </div>
+
 
       <!-- MODO 1: SCANNER AO VIVO -->
       <div id="pr1-box-live">
@@ -452,6 +481,7 @@
         <label class="field-label" for="pr1LiveSelect">Próximo estudante a escanear:</label>
         <select id="pr1LiveSelect" style="margin-bottom:10px;"></select>
         <button type="button" class="btn btn-primary btn-block" id="pr1StartCamBtn" onclick="startLiveScanner('pr1')">⚡ Abrir Câmera Scanner (Disparo Automático)</button>
+
 
         <div class="live-scanner-box" id="pr1LiveWrap">
           <video id="pr1Video" playsinline muted></video>
@@ -472,6 +502,7 @@
         <div class="msg-box" id="pr1LiveMsg"></div>
       </div>
 
+
       <!-- MODO 2: FOTO / GALERIA -->
       <div id="pr1-box-photo" style="display:none;">
         <p class="card-desc">Selecione 1 foto ou um lote da galeria na ordem da lista. As imagens ficam vinculadas ao boletim para a aba <strong>Registros Fotográficos</strong> do Excel.</p>
@@ -485,6 +516,7 @@
         <input type="file" id="pr1OmrGal" accept="image/*" multiple style="display:none" onchange="handleOmrFiles(event, 'pr1')">
         <div class="msg-box" id="pr1OmrMsg"></div>
       </div>
+
 
       <!-- MODO 3: DIGITAÇÃO RÁPIDA -->
       <div id="pr1-box-keypad" style="display:none;">
@@ -511,6 +543,7 @@
         </div>
       </div>
 
+
       <!-- PRÉ-VISUALIZAÇÃO DO ÚLTIMO CARTÃO LIDO (OMR) -->
       <div class="omr-preview-wrap" id="pr1OmrPreviewWrap">
         <canvas id="pr1OmrCanvas" onclick="handleCanvasTap(event, 'pr1')"></canvas>
@@ -520,6 +553,7 @@
         </div>
       </div>
     </div>
+
 
     <div class="grid-3" style="margin-bottom:12px;">
       <div class="stat-card">
@@ -536,11 +570,13 @@
       </div>
     </div>
 
+
     <div class="card">
       <div class="eyebrow">TERMÔMETRO PEDAGÓGICO • REVISÃO EM SALA</div>
       <h3 class="card-title" style="font-size:14px;margin-bottom:6px;">Questões com menos de 50% de acerto</h3>
       <div id="thermometerList" style="font-size:12.5px;color:var(--muted);">Lance os cartões para visualizar os itens críticos.</div>
     </div>
+
 
     <div class="card">
       <div class="card-header">
@@ -551,6 +587,7 @@
     </div>
   </section>
 
+
   <!-- ==================== ABA 3: RECUPERAÇÃO ==================== -->
   <section id="tab-rec" class="tab-panel">
     <div class="card card-green">
@@ -560,17 +597,20 @@
         <span class="disc-tag">10,0 Bloqueado</span>
       </div>
 
+
       <div class="mode-tabs">
         <button type="button" class="mode-tab active" id="recModeLiveBtn" onclick="setEntryMode('rec','live')">⚡ Scanner Vivo</button>
         <button type="button" class="mode-tab" id="recModePhotoBtn" onclick="setEntryMode('rec','photo')">🖼️ Foto / Galeria</button>
         <button type="button" class="mode-tab" id="recModeKeyBtn" onclick="setEntryMode('rec','keypad')">⌨️ Toque Rápido</button>
       </div>
 
+
       <div id="rec-box-live">
         <p class="card-desc">Aponte para o cartão de Recuperação. Disciplinas já com <strong>10,0</strong> são bloqueadas, o teto ajusta-se proporcionalmente (ex.: <code>8/9 = 10,0</code>) e a foto é registrada para auditoria.</p>
         <label class="field-label" for="recLiveSelect">Próximo estudante a escanear:</label>
         <select id="recLiveSelect" style="margin-bottom:10px;"></select>
         <button type="button" class="btn btn-primary btn-block" id="recStartCamBtn" onclick="startLiveScanner('rec')">⚡ Abrir Câmera Scanner (Recuperação)</button>
+
 
         <div class="live-scanner-box" id="recLiveWrap">
           <video id="recVideo" playsinline muted></video>
@@ -591,6 +631,7 @@
         <div class="msg-box" id="recLiveMsg"></div>
       </div>
 
+
       <div id="rec-box-photo" style="display:none;">
         <p class="card-desc">Selecione fotos da Recuperação na ordem da chamada.</p>
         <label class="field-label" for="recStartSelect">Iniciar lote a partir de:</label>
@@ -603,6 +644,7 @@
         <input type="file" id="recOmrGal" accept="image/*" multiple style="display:none" onchange="handleOmrFiles(event, 'rec')">
         <div class="msg-box" id="recOmrMsg"></div>
       </div>
+
 
       <div id="rec-box-keypad" style="display:none;">
         <p class="card-desc">Digitação rápida da Recuperação.</p>
@@ -628,6 +670,7 @@
         </div>
       </div>
 
+
       <div class="omr-preview-wrap" id="recOmrPreviewWrap">
         <canvas id="recOmrCanvas" onclick="handleCanvasTap(event, 'rec')"></canvas>
         <div class="omr-legend" id="recOmrLegend">Âncoras detectadas</div>
@@ -637,6 +680,7 @@
       </div>
     </div>
 
+
     <div class="card">
       <div class="card-header">
         <h3 class="card-title" style="font-size:15px;">Boletim Final Pós-Recuperação</h3>
@@ -645,6 +689,7 @@
       <div id="recStudentsList"></div>
     </div>
   </section>
+
 
   <!-- ==================== ABA 4: TRI ==================== -->
   <section id="tab-tri" class="tab-panel">
@@ -659,12 +704,14 @@
       <div class="msg-box msg-info" id="triMsg"></div>
     </div>
 
+
     <div class="card" id="triItemsCard" style="display:none;">
       <h3 class="card-title" style="font-size:14px;margin-bottom:8px;">Parâmetros Calibrados dos Itens</h3>
       <div style="overflow-x:auto;">
         <table class="data-table" id="triItemsTable"></table>
       </div>
     </div>
+
 
     <div class="card" id="triScoresCard" style="display:none;">
       <h3 class="card-title" style="font-size:14px;margin-bottom:8px;">Proficiência ENEM vs. Nota Clássica (TCT)</h3>
@@ -674,6 +721,7 @@
     </div>
   </section>
 
+
   <!-- ==================== ABA 5: EXPORTAR EXCEL (.XLSX) ==================== -->
   <section id="tab-export" class="tab-panel">
     <div class="card card-green">
@@ -681,11 +729,13 @@
       <h2 class="card-title">Exportar Excel Oficial (.xlsx)</h2>
       <p class="card-desc">Gera 100% offline arquivos <strong>.xlsx</strong> idênticos às especificações dos prompts oficiais: <strong>Resumo e Notas</strong> (fórmulas ativas), <strong>Gabarito e Respostas</strong>, <strong>Análise de Questões</strong> (rankings, distratores e gráfico empilhado), <strong>Desempenho por Matéria</strong> (faixa destaque e gráfico de barras) e <strong>Registros Fotográficos</strong> (foto do cartão ancorada na linha de cada estudante).</p>
 
+
       <div style="display:grid;gap:8px;margin-bottom:10px;">
         <button type="button" class="btn btn-primary btn-block" onclick="exportExcelWorkbook('pr1')">📊 Baixar Excel PR1 / Regular (5 Abas + Gráficos + Fotos)</button>
         <button type="button" class="btn btn-forest btn-block" onclick="exportExcelWorkbook('rec')">🛡️ Baixar Excel Recuperação 2.0 (5 Abas + Gráficos + Fotos)</button>
         <button type="button" class="btn btn-bright btn-block" onclick="exportExcelWorkbook('tri')">📈 Baixar Excel Simulação TRI ENEM 3PL (4 Abas + Gráfico)</button>
       </div>
+
 
       <div class="grid-2" style="margin-top:8px;">
         <button type="button" class="btn btn-outline btn-sm" onclick="downloadCSV()">📄 CSV Rápido</button>
@@ -693,6 +743,7 @@
       </div>
       <div class="msg-box msg-ok" id="exportMsg"></div>
     </div>
+
 
     <div class="card">
       <div class="eyebrow">SEGURANÇA DE DADOS</div>
@@ -707,10 +758,12 @@
     </div>
   </section>
 
+
   <footer class="app-footer">
     Idealizado por Prof. Renato C Rocha - Todos os direitos reservados
   </footer>
 </div>
+
 
 <!-- BOTTOM NAV -->
 <nav class="bottom-nav">
@@ -720,6 +773,7 @@
   <button type="button" class="nav-btn" id="nav-tri" onclick="switchTab('tri')"><span class="nav-ico">📈</span>TRI</button>
   <button type="button" class="nav-btn" id="nav-export" onclick="switchTab('export')"><span class="nav-ico">📊</span>Excel</button>
 </nav>
+
 
 <!-- MODAL DE EDIÇÃO MANUAL -->
 <div class="modal-backdrop" id="editModal">
@@ -740,6 +794,7 @@
   </div>
 </div>
 
+
 <!-- MODAL DE AJUDA -->
 <div class="modal-backdrop" id="helpModal">
   <div class="modal-sheet">
@@ -755,6 +810,7 @@
     </div>
   </div>
 </div>
+
 
 <script>
 // ==================== SAFE STORAGE ====================
@@ -777,6 +833,7 @@ var safeStorage = {
   }
 };
 
+
 // ==================== CONSTANTES CALIBRADAS DOS PDFS OFICIAIS ====================
 var STORAGE_KEY = 'correcao_flash_v1_4';
 var DISCIPLINES = [
@@ -787,9 +844,11 @@ var DISCIPLINES = [
 ];
 var OPTS = ['A', 'B', 'C', 'D', 'E'];
 
+
 var COL_NORM_X = [0.2814, 0.4370, 0.5925, 0.7444, 0.9000];
 var ROW_NORM_Y_12 = [0.1149, 0.1925, 0.2668, 0.3444, 0.4222, 0.4982, 0.5743, 0.6520, 0.7297, 0.8040, 0.8818, 0.9594];
 var ROW_NORM_Y_10 = [0.1298, 0.2175, 0.3015, 0.3892, 0.4770, 0.5629, 0.6488, 0.7366, 0.8245, 0.9084];
+
 
 var state = {
   examType: '12Q',
@@ -802,22 +861,27 @@ var state = {
   triCache: null
 };
 
+
 var keypadState = {
   pr1: { studentIdx: 0, qIdx: 0 },
   rec: { studentIdx: 0, qIdx: 0 }
 };
+
 
 var omrSession = {
   pr1: { canvas: null, bin: null, w: 0, h: 0, studentIdx: 0, manualPts: [] },
   rec: { canvas: null, bin: null, w: 0, h: 0, studentIdx: 0, manualPts: [] }
 };
 
+
 var liveScanner = {
   pr1: { stream: null, timer: null, stableHits: 0, lastSig: '', cooldown: 0 },
   rec: { stream: null, timer: null, stableHits: 0, lastSig: '', cooldown: 0 }
 };
 
+
 var modalContext = { stage: 'pr1', studentIdx: 0 };
+
 
 function getNumQ() {
   if (state.examType === '10Q') {
@@ -826,6 +890,7 @@ function getNumQ() {
   }
   return 12;
 }
+
 
 function createEmptyStudent(name) {
   return {
@@ -839,9 +904,11 @@ function createEmptyStudent(name) {
   };
 }
 
+
 function saveState() {
   safeStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 }
+
 
 function loadState() {
   try {
@@ -871,6 +938,7 @@ function loadState() {
   }
 }
 
+
 function makeEvidenceThumbnail(srcCanvas) {
   var maxW = 300;
   var scale = Math.min(1, maxW / srcCanvas.width);
@@ -882,6 +950,7 @@ function makeEvidenceThumbnail(srcCanvas) {
   c.getContext('2d').drawImage(srcCanvas, 0, 0, w, h);
   return c.toDataURL('image/jpeg', 0.74);
 }
+
 
 // ==================== ÁUDIO FEEDBACK ====================
 function playBeep() {
@@ -902,6 +971,7 @@ function playBeep() {
   } catch (e) {}
 }
 
+
 // ==================== NAVEGAÇÃO & CONFIGURAÇÃO ====================
 function switchTab(tabName) {
   stopLiveScanner('pr1');
@@ -917,6 +987,7 @@ function switchTab(tabName) {
   refreshAllViews();
 }
 
+
 function setExamType(type) {
   state.examType = type === '10Q' ? '10Q' : '12Q';
   keypadState.pr1.qIdx = 0;
@@ -930,30 +1001,35 @@ function setExamType(type) {
   renderKeypad('rec');
 }
 
+
 function updateExamTypeUI() {
   var is10 = state.examType === '10Q';
   var numQ = getNumQ();
   var qEndStr = (numQ < 10 ? '0' : '') + numQ;
   var ptValStr = (10 / numQ).toFixed(2).replace('.', ',');
 
+
   document.getElementById('modeBtn12').classList.toggle('active', !is10);
   document.getElementById('modeBtn10').classList.toggle('active', is10);
   document.getElementById('singleSubjectBox').style.display = is10 ? 'block' : 'none';
+
 
   var subj = state.singleSubject || 'Disciplina Única';
   document.getElementById('topSubtitle').textContent = is10
     ? (subj + ' (' + numQ + 'Q) • Excel 5 Abas & Fotos')
     : 'Multidisciplinar 12Q • Excel 5 Abas & Fotos';
 
+
   document.getElementById('keyTitleRegular').textContent = is10
     ? ('Gabarito Oficial — ' + subj + ' (' + numQ + 'Q)')
     : 'Gabarito Oficial — PR1 (12Q)';
   document.getElementById('keyDescRegular').textContent = is10
-    ? ('Toque na alternativa correta (A–E) de Q01 a Q' + qEndStr + '. Cada questão vale ' + ptValStr + ' ponto(s) (nota de 0,0 a 10,0).')
-    : 'Toque na alternativa correta (A–E). Teto em 10 acertos (83,3% = 10,0) e mérito de bloco (3/3 = 10,0).';
+    ? ('Toque na alternativa correta (A–E) ou ANUL de Q01 a Q' + qEndStr + '. Cada questão vale ' + ptValStr + ' ponto(s) (nota de 0,0 a 10,0).')
+    : 'Toque na alternativa correta (A–E) ou ANUL. Teto em 10 acertos (83,3% = 10,0) e mérito de bloco (3/3 = 10,0).';
   document.getElementById('keyDescRec').textContent = is10
-    ? ('Avaliação de recuperação de ' + numQ + ' questão(ões) (' + ptValStr + ' pt por item). Notas 10,0 já conquistadas ficam bloqueadas.')
+    ? ('Avaliação de recuperação de ' + numQ + ' questão(ões) (' + ptValStr + ' pt por item; ANUL conta para todos). Notas 10,0 já conquistadas ficam bloqueadas.')
     : 'Bloqueio automático para notas 10,0, dispensa de optativas em branco e teto proporcional ajustado em 83,3%.';
+
 
   document.getElementById('pr1Eyebrow').textContent = is10
     ? ('AVALIAÇÃO REGULAR • ' + subj.toUpperCase() + ' (' + numQ + ' QUESTÕES)')
@@ -969,6 +1045,7 @@ function updateExamTypeUI() {
     : 'RECUPERAÇÃO PARALELA • TETO PROPORCIONAL 83,3%';
 }
 
+
 function setEntryMode(stage, mode) {
   if (mode !== 'live') stopLiveScanner(stage);
   var modes = ['live', 'photo', 'keypad'];
@@ -983,6 +1060,7 @@ function setEntryMode(stage, mode) {
   if (mode === 'keypad') renderKeypad(stage);
 }
 
+
 function showMsg(elId, text, type) {
   var el = document.getElementById(elId);
   if (!el) return;
@@ -991,15 +1069,32 @@ function showMsg(elId, text, type) {
   el.style.display = 'block';
 }
 
+
 function triggerFile(inputId) {
   var inp = document.getElementById(inputId);
   if (inp) { inp.value = ''; inp.click(); }
 }
 
+
 function openHelpModal() { document.getElementById('helpModal').classList.add('open'); }
 function closeHelpModal() { document.getElementById('helpModal').classList.remove('open'); }
 
+
 // ==================== GABARITOS E LISTA DE ESTUDANTES ====================
+function renderKeyRowButtons(stage, qIdx, currentVal, selClass) {
+  var html = '<div class="opt-group">';
+  for (var o = 0; o < OPTS.length; o++) {
+    var opt = OPTS[o];
+    var active = currentVal === opt ? ' ' + selClass : '';
+    html += '<button type="button" class="opt-btn' + active + '" onclick="setKeyOpt(\'' + stage + '\',' + qIdx + ',\'' + opt + '\')">' + opt + '</button>';
+  }
+  var anulActive = currentVal === 'ANULADA' ? ' selected-anul' : '';
+  html += '<button type="button" class="opt-btn anul-btn' + anulActive + '" onclick="setKeyOpt(\'' + stage + '\',' + qIdx + ',\'ANULADA\')">ANUL</button>';
+  html += '</div>';
+  return html;
+}
+
+
 function renderKeyGrid(stage) {
   var container = document.getElementById(stage === 'pr1' ? 'keyGridPR1' : 'keyGridREC');
   var arr = stage === 'pr1' ? state.keyPR1 : state.keyREC;
@@ -1007,19 +1102,14 @@ function renderKeyGrid(stage) {
   var numQ = getNumQ();
   var html = '';
 
+
   if (state.examType === '10Q') {
     var subj = state.singleSubject || 'Disciplina Única';
     var qEndTag = (numQ < 10 ? '0' : '') + numQ;
     html += '<div class="disc-group"><div class="disc-header"><span class="disc-name">' + subj + '</span><span class="disc-tag">Q01–Q' + qEndTag + '</span></div>';
     for (var q = 0; q < numQ; q++) {
       var qLabel = (q + 1 < 10 ? '0' : '') + (q + 1);
-      html += '<div class="q-row"><span class="q-num">Q' + qLabel + '</span><div class="opt-group">';
-      for (var o = 0; o < OPTS.length; o++) {
-        var opt = OPTS[o];
-        var active = arr[q] === opt ? ' ' + selClass : '';
-        html += '<button type="button" class="opt-btn' + active + '" onclick="setKeyOpt(\'' + stage + '\',' + q + ',\'' + opt + '\')">' + opt + '</button>';
-      }
-      html += '</div></div>';
+      html += '<div class="q-row"><span class="q-num">Q' + qLabel + '</span>' + renderKeyRowButtons(stage, q, arr[q], selClass) + '</div>';
     }
     html += '</div>';
   } else {
@@ -1029,13 +1119,7 @@ function renderKeyGrid(stage) {
       for (var offset = 0; offset < 3; offset++) {
         var q2 = disc.start + offset;
         var qLabel2 = (q2 + 1 < 10 ? '0' : '') + (q2 + 1);
-        html += '<div class="q-row"><span class="q-num">Q' + qLabel2 + '</span><div class="opt-group">';
-        for (var o2 = 0; o2 < OPTS.length; o2++) {
-          var opt2 = OPTS[o2];
-          var active2 = arr[q2] === opt2 ? ' ' + selClass : '';
-          html += '<button type="button" class="opt-btn' + active2 + '" onclick="setKeyOpt(\'' + stage + '\',' + q2 + ',\'' + opt2 + '\')">' + opt2 + '</button>';
-        }
-        html += '</div></div>';
+        html += '<div class="q-row"><span class="q-num">Q' + qLabel2 + '</span>' + renderKeyRowButtons(stage, q2, arr[q2], selClass) + '</div>';
       }
       html += '</div>';
     }
@@ -1043,26 +1127,33 @@ function renderKeyGrid(stage) {
   container.innerHTML = html;
 }
 
+
 function setKeyOpt(stage, qIdx, opt) {
   var arr = stage === 'pr1' ? state.keyPR1 : state.keyREC;
   arr[qIdx] = (arr[qIdx] === opt) ? '' : opt;
   saveState();
   renderKeyGrid(stage);
+  refreshAllViews();
 }
+
 
 function fillExampleKey(stage) {
   if (stage === 'pr1') state.keyPR1 = ['A','C','B','D','E','A','B','C','D','E','A','C'];
   else state.keyREC = ['B','D','A','C','E','B','A','D','C','E','B','A'];
   saveState();
   renderKeyGrid(stage);
+  refreshAllViews();
 }
+
 
 function clearKey(stage) {
   if (stage === 'pr1') state.keyPR1 = Array(12).fill('');
   else state.keyREC = Array(12).fill('');
   saveState();
   renderKeyGrid(stage);
+  refreshAllViews();
 }
+
 
 function saveMeta() {
   state.classTitle = document.getElementById('classTitleInput').value.trim();
@@ -1082,6 +1173,7 @@ function saveMeta() {
   renderKeypad('pr1');
   renderKeypad('rec');
 }
+
 
 function applyStudentsList() {
   var raw = document.getElementById('studentsTextarea').value;
@@ -1104,6 +1196,7 @@ function applyStudentsList() {
   showMsg('studentsMsg', '✅ Lista salva com <strong>' + state.students.length + ' estudantes</strong>.', 'ok');
 }
 
+
 function loadSampleStudents() {
   var sample = [
     '01 - Ana Clara Silva',
@@ -1117,9 +1210,18 @@ function loadSampleStudents() {
   applyStudentsList();
 }
 
+
 // ==================== CÁLCULOS (12Q MULTIDISCIPLINAR E 1..10Q DISCIPLINA ÚNICA) ====================
 function round1(num) { return Math.round(num * 10) / 10; }
 function fmt1(num) { return round1(num).toFixed(1).replace('.', ','); }
+
+
+function isQuestionHit(studentAns, keyVal) {
+  if (!keyVal) return false;
+  if (keyVal === 'ANULADA') return true;
+  return studentAns === keyVal;
+}
+
 
 function calcRegular(student) {
   var numQ = getNumQ();
@@ -1129,18 +1231,26 @@ function calcRegular(student) {
   var totalHits = 0;
   var itemCorrect = Array(numQ).fill(false);
 
+
   if (state.examType === '10Q') {
     for (var i = 0; i < numQ; i++) {
       if (ans[i]) hasAny = true;
-      if (key[i] && ans[i] === key[i]) {
+    }
+    var hasAnul10 = false;
+    for (var ia = 0; ia < numQ; ia++) {
+      if (key[ia] === 'ANULADA') { hasAnul10 = true; break; }
+    }
+    var active10 = hasAny || hasAnul10;
+    for (var i2 = 0; i2 < numQ; i2++) {
+      if (active10 && isQuestionHit(ans[i2], key[i2])) {
         totalHits++;
-        itemCorrect[i] = true;
+        itemCorrect[i2] = true;
       }
     }
     var gradeSingle = round1((totalHits / numQ) * 10.0);
     return {
       mode: '10Q',
-      hasAny: hasAny,
+      hasAny: active10,
       totalHits: totalHits,
       generalGrade: gradeSingle,
       blockHits: [totalHits],
@@ -1150,22 +1260,29 @@ function calcRegular(student) {
     };
   }
 
+
   var blockHits = [0, 0, 0, 0];
+  var hasAnul12 = false;
   for (var j = 0; j < 12; j++) {
     if (ans[j]) hasAny = true;
-    if (key[j] && ans[j] === key[j]) {
+    if (key[j] === 'ANULADA') hasAnul12 = true;
+  }
+  var active12 = hasAny || hasAnul12;
+  for (var j2 = 0; j2 < 12; j2++) {
+    if (active12 && isQuestionHit(ans[j2], key[j2])) {
       totalHits++;
-      blockHits[Math.floor(j / 3)]++;
-      itemCorrect[j] = true;
+      blockHits[Math.floor(j2 / 3)]++;
+      itemCorrect[j2] = true;
     }
   }
   var generalGrade = Math.min(totalHits * 1.0, 10.0);
   var blockGrades = blockHits.map(function(h) { return round1((h / 3) * 10); });
   var finalGrades = blockGrades.map(function(bg) { return round1(Math.max(generalGrade, bg)); });
 
+
   return {
     mode: '12Q',
-    hasAny: hasAny,
+    hasAny: active12,
     totalHits: totalHits,
     generalGrade: round1(generalGrade),
     blockHits: blockHits,
@@ -1175,27 +1292,36 @@ function calcRegular(student) {
   };
 }
 
+
 function calcRecovery(student) {
   var reg = calcRegular(student);
   var numQ = getNumQ();
   var ans = student.rec || Array(12).fill('');
   var key = state.keyREC;
 
+
   if (state.examType === '10Q') {
     var hasAny10 = false;
     var hits10 = 0;
     for (var i = 0; i < numQ; i++) {
       if (ans[i]) hasAny10 = true;
-      if (key[i] && ans[i] === key[i]) hits10++;
+    }
+    var hasAnulRec10 = false;
+    for (var ia = 0; ia < numQ; ia++) {
+      if (key[ia] === 'ANULADA') { hasAnulRec10 = true; break; }
     }
     var locked10 = reg.finalGrades[0] >= 10.0;
+    var activeRec10 = !locked10 && (hasAny10 || hasAnulRec10);
+    for (var i2 = 0; i2 < numQ; i2++) {
+      if (activeRec10 && isQuestionHit(ans[i2], key[i2])) hits10++;
+    }
     var recGrade10 = locked10 ? 10.0 : round1((hits10 / numQ) * 10.0);
-    var defGrade10 = locked10 ? 10.0 : (hasAny10 ? round1(Math.max(reg.finalGrades[0], recGrade10)) : reg.finalGrades[0]);
+    var defGrade10 = locked10 ? 10.0 : (activeRec10 ? round1(Math.max(reg.finalGrades[0], recGrade10)) : reg.finalGrades[0]);
     return {
       mode: '10Q',
-      hasAnyRec: hasAny10,
+      hasAnyRec: activeRec10,
       locked: [locked10],
-      optionalBlank: [!locked10 && reg.finalGrades[0] >= 6.0 && !hasAny10],
+      optionalBlank: [!locked10 && reg.finalGrades[0] >= 6.0 && !activeRec10],
       recBlockHits: [locked10 ? 0 : hits10],
       validHits: locked10 ? 0 : hits10,
       validQ: locked10 ? 0 : numQ,
@@ -1205,8 +1331,10 @@ function calcRecovery(student) {
     };
   }
 
+
   var hasAnyRec = false;
   for (var q = 0; q < 12; q++) if (ans[q]) hasAnyRec = true;
+
 
   var locked = [false, false, false, false];
   var mandatory = [false, false, false, false];
@@ -1215,22 +1343,32 @@ function calcRecovery(student) {
   var recBlockMarked = [false, false, false, false];
   var optionalBlank = [false, false, false, false];
 
+
   for (var b = 0; b < 4; b++) {
     var g = reg.finalGrades[b];
     if (g >= 10.0) locked[b] = true;
     else if (g < 6.0) mandatory[b] = true;
     else optional[b] = true;
 
+
+    var blockHasAnul = false;
+    for (var off0 = 0; off0 < 3; off0++) {
+      if (key[b * 3 + off0] === 'ANULADA') blockHasAnul = true;
+    }
+
+
     for (var off = 0; off < 3; off++) {
       var idx = b * 3 + off;
-      if (ans[idx]) recBlockMarked[b] = true;
-      if (!locked[b] && key[idx] && ans[idx] === key[idx]) {
+      if (ans[idx] || (!locked[b] && blockHasAnul && (mandatory[b] || hasAnyRec))) recBlockMarked[b] = true;
+      if (!locked[b] && isQuestionHit(ans[idx], key[idx]) && (ans[idx] || mandatory[b] || hasAnyRec)) {
         recBlockHits[b]++;
       }
     }
     if (optional[b] && !recBlockMarked[b]) optionalBlank[b] = true;
   }
 
+
+  var effectiveAnyRec = hasAnyRec || recBlockMarked.some(function(m) { return m; });
   var validHits = 0;
   var validQ = 0;
   for (var b1 = 0; b1 < 4; b1++) {
@@ -1240,9 +1378,11 @@ function calcRecovery(student) {
     }
   }
 
+
   var generalRec = validQ > 0 ? round1(Math.min((validHits / validQ) * 12.0, 10.0)) : 0.0;
   var recDisplayGrades = [];
   var finalGrades = [];
+
 
   for (var b3 = 0; b3 < 4; b3++) {
     if (locked[b3]) {
@@ -1251,7 +1391,7 @@ function calcRecovery(student) {
     } else if (optionalBlank[b3]) {
       recDisplayGrades.push(null);
       finalGrades.push(reg.finalGrades[b3]);
-    } else if (!hasAnyRec) {
+    } else if (!effectiveAnyRec) {
       recDisplayGrades.push(null);
       finalGrades.push(reg.finalGrades[b3]);
     } else {
@@ -1262,9 +1402,10 @@ function calcRecovery(student) {
     }
   }
 
+
   return {
     mode: '12Q',
-    hasAnyRec: hasAnyRec,
+    hasAnyRec: effectiveAnyRec,
     locked: locked,
     optionalBlank: optionalBlank,
     recBlockHits: recBlockHits,
@@ -1275,6 +1416,7 @@ function calcRecovery(student) {
     finalGrades: finalGrades
   };
 }
+
 
 // ==================== MOTOR OMR COM HOMOGRAFIA PROJETIVA REAL (3x3) ====================
 function computeHomography(srcPts, dstPts) {
@@ -1297,9 +1439,11 @@ function computeHomography(srcPts, dstPts) {
     var tmpRow = A[col]; A[col] = A[pivot]; A[pivot] = tmpRow;
     var tmpB = B[col]; B[col] = B[pivot]; B[pivot] = tmpB;
 
+
     var div = A[col][col] || 1e-12;
     for (var c = col; c < n; c++) A[col][c] /= div;
     B[col] /= div;
+
 
     for (var r = 0; r < n; r++) {
       if (r !== col) {
@@ -1312,6 +1456,7 @@ function computeHomography(srcPts, dstPts) {
   return [B[0], B[1], B[2], B[3], B[4], B[5], B[6], B[7], 1];
 }
 
+
 function projectPoint(H, u, v) {
   var denom = H[6] * u + H[7] * v + H[8];
   return {
@@ -1319,6 +1464,7 @@ function projectPoint(H, u, v) {
     y: (H[3] * u + H[4] * v + H[5]) / denom
   };
 }
+
 
 function sortFourCorners(pts) {
   var cx = (pts[0].x + pts[1].x + pts[2].x + pts[3].x) * 0.25;
@@ -1334,17 +1480,20 @@ function sortFourCorners(pts) {
   };
 }
 
+
 function extractBinaryAndBlobs(srcCanvas) {
   var w = srcCanvas.width;
   var h = srcCanvas.height;
   var ctx = srcCanvas.getContext('2d');
   var d = ctx.getImageData(0, 0, w, h).data;
 
+
   var rawGray = new Uint8Array(w * h);
   for (var i = 0; i < w * h; i++) {
     var p = i * 4;
     rawGray[i] = (d[p] * 0.299 + d[p + 1] * 0.587 + d[p + 2] * 0.114) | 0;
   }
+
 
   var gray = new Uint8Array(w * h);
   for (var y = 0; y < h; y++) {
@@ -1360,6 +1509,7 @@ function extractBinaryAndBlobs(srcCanvas) {
     }
   }
 
+
   var integral = new Float64Array((w + 1) * (h + 1));
   for (var y1 = 0; y1 < h; y1++) {
     var rowSum = 0;
@@ -1368,6 +1518,7 @@ function extractBinaryAndBlobs(srcCanvas) {
       integral[(y1 + 1) * (w + 1) + (x1 + 1)] = integral[y1 * (w + 1) + (x1 + 1)] + rowSum;
     }
   }
+
 
   var bin = new Uint8Array(w * h);
   var win = Math.max(13, Math.round(Math.min(w, h) * 0.048));
@@ -1388,6 +1539,7 @@ function extractBinaryAndBlobs(srcCanvas) {
     }
   }
 
+
   var eroded = new Uint8Array(w * h);
   for (var ey = 1; ey < h - 1; ey++) {
     for (var ex = 1; ex < w - 1; ex++) {
@@ -1398,11 +1550,13 @@ function extractBinaryAndBlobs(srcCanvas) {
     }
   }
 
+
   var visited = new Uint8Array(w * h);
   var queue = new Int32Array(w * h);
   var blobs = [];
   var minArea = Math.max(20, Math.round(w * h * 0.00009));
   var maxArea = Math.round(w * h * 0.02);
+
 
   for (var sy = 2; sy < h - 2; sy++) {
     for (var sx = 2; sx < w - 2; sx++) {
@@ -1414,6 +1568,7 @@ function extractBinaryAndBlobs(srcCanvas) {
         var minX = sx, maxX = sx, minY = sy, maxY = sy;
         var sumX = 0, sumY = 0, count = 0;
 
+
         while (head < tail) {
           var cur = queue[head++];
           var cx = cur % w;
@@ -1424,12 +1579,14 @@ function extractBinaryAndBlobs(srcCanvas) {
           if (cy < minY) minY = cy;
           if (cy > maxY) maxY = cy;
 
+
           var n1 = cur - 1, n2 = cur + 1, n3 = cur - w, n4 = cur + w;
           if (cx > 0 && eroded[n1] && !visited[n1]) { visited[n1] = 1; queue[tail++] = n1; }
           if (cx < w - 1 && eroded[n2] && !visited[n2]) { visited[n2] = 1; queue[tail++] = n2; }
           if (cy > 0 && eroded[n3] && !visited[n3]) { visited[n3] = 1; queue[tail++] = n3; }
           if (cy < h - 1 && eroded[n4] && !visited[n4]) { visited[n4] = 1; queue[tail++] = n4; }
         }
+
 
         if (count >= minArea && count <= maxArea) {
           var bw = maxX - minX + 1;
@@ -1444,24 +1601,29 @@ function extractBinaryAndBlobs(srcCanvas) {
     }
   }
 
+
   var quad = blobs.length >= 4 ? findBestAnchorQuad(blobs, w, h) : null;
   return { bin: bin, quad: quad, blobCount: blobs.length };
 }
+
 
 function findBestAnchorQuad(blobs, w, h) {
   var topBlobs = blobs.slice().sort(function(a, b) {
     return (b.area * b.fill) - (a.area * a.fill);
   }).slice(0, 18);
 
+
   var xs = topBlobs.map(function(b) { return b.x; }).sort(function(a, b) { return a - b; });
   var ys = topBlobs.map(function(b) { return b.y; }).sort(function(a, b) { return a - b; });
   var mx = xs[Math.floor(xs.length / 2)];
   var my = ys[Math.floor(ys.length / 2)];
 
+
   var tls = topBlobs.filter(function(b) { return b.x < mx && b.y < my; });
   var trs = topBlobs.filter(function(b) { return b.x >= mx && b.y < my; });
   var bls = topBlobs.filter(function(b) { return b.x < mx && b.y >= my; });
   var brs = topBlobs.filter(function(b) { return b.x >= mx && b.y >= my; });
+
 
   if (!tls.length || !trs.length || !bls.length || !brs.length) {
     tls = topBlobs.filter(function(b) { return b.x < w * 0.5 && b.y < h * 0.5; });
@@ -1470,9 +1632,11 @@ function findBestAnchorQuad(blobs, w, h) {
     brs = topBlobs.filter(function(b) { return b.x >= w * 0.5 && b.y >= h * 0.5; });
   }
 
+
   var bestScore = -1e9;
   var bestQuad = null;
   var expectedRatio = state.examType === '10Q' ? 1.031 : 0.912;
+
 
   for (var i = 0; i < tls.length; i++) {
     for (var j = 0; j < trs.length; j++) {
@@ -1482,17 +1646,21 @@ function findBestAnchorQuad(blobs, w, h) {
           var areas = [a.area, b.area, c.area, d.area];
           if (Math.max.apply(null, areas) > Math.min.apply(null, areas) * 4.5) continue;
 
+
           var topW = Math.hypot(b.x - a.x, b.y - a.y);
           var botW = Math.hypot(d.x - c.x, d.y - c.y);
           var leftH = Math.hypot(c.x - a.x, c.y - a.y);
           var rightH = Math.hypot(d.x - b.x, d.y - b.y);
 
+
           if (topW < w * 0.25 || leftH < h * 0.25) continue;
           if (Math.abs(topW - botW) > Math.max(topW, botW) * 0.32) continue;
           if (Math.abs(leftH - rightH) > Math.max(leftH, rightH) * 0.32) continue;
 
+
           var ratio = ((topW + botW) * 0.5) / ((leftH + rightH) * 0.5);
           if (Math.abs(ratio - expectedRatio) > 0.45) continue;
+
 
           var avgArea = (a.area + b.area + c.area + d.area) * 0.25;
           var score = avgArea * 2.2 + (a.fill + b.fill + c.fill + d.fill) * 220
@@ -1509,6 +1677,7 @@ function findBestAnchorQuad(blobs, w, h) {
   return bestQuad;
 }
 
+
 function decodeWithHomography(workCanvas, bin, quad, stage) {
   var w = workCanvas.width;
   var h = workCanvas.height;
@@ -1517,19 +1686,23 @@ function decodeWithHomography(workCanvas, bin, quad, stage) {
   var rowNormY = isSingle ? ROW_NORM_Y_10 : ROW_NORM_Y_12;
   var physRows = isSingle ? 10 : 12;
 
+
   var H = computeHomography(
     [quad.tl, quad.tr, quad.bl, quad.br],
     [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 0, y: 1 }, { x: 1, y: 1 }]
   );
+
 
   var gridW = ((quad.tr.x - quad.tl.x) + (quad.br.x - quad.bl.x)) * 0.5;
   var gridH = ((quad.bl.y - quad.tl.y) + (quad.br.y - quad.tr.y)) * 0.5;
   var sampleR = Math.max(5, Math.round(Math.min(gridW / 25, gridH / (physRows * 2.2))));
   var snapRange = Math.max(2, Math.round(sampleR * 0.5));
 
+
   var answers = [];
   var alerts = [];
   var previewCircles = [];
+
 
   for (var r = 0; r < numQ; r++) {
     var v = rowNormY[r];
@@ -1539,6 +1712,7 @@ function decodeWithHomography(workCanvas, bin, quad, stage) {
       var pt = projectPoint(H, u, v);
       var baseX = Math.round(pt.x);
       var baseY = Math.round(pt.y);
+
 
       var bestRatio = -1, bestX = baseX, bestY = baseY;
       for (var oy = -snapRange; oy <= snapRange; oy += 2) {
@@ -1567,9 +1741,11 @@ function decodeWithHomography(workCanvas, bin, quad, stage) {
       scores.push({ opt: OPTS[c], ratio: bestRatio, x: bestX, y: bestY });
     }
 
+
     var sorted = scores.slice().sort(function(a, b) { return b.ratio - a.ratio; });
     var best = sorted[0];
     var second = sorted[1];
+
 
     var chosen = 'BRANCO';
     if (best.ratio >= 0.48 && (best.ratio - second.ratio) >= 0.14) {
@@ -1582,6 +1758,7 @@ function decodeWithHomography(workCanvas, bin, quad, stage) {
       alerts.push('Q' + (r + 1 < 10 ? '0' : '') + (r + 1) + ' (Fraca)');
     }
 
+
     answers.push(chosen);
     for (var k = 0; k < scores.length; k++) {
       previewCircles.push({
@@ -1593,9 +1770,11 @@ function decodeWithHomography(workCanvas, bin, quad, stage) {
     }
   }
 
+
   renderOmrPreview(workCanvas, quad, previewCircles, stage);
   return { answers: answers, alerts: alerts };
 }
+
 
 // ==================== SCANNER AO VIVO ====================
 async function startLiveScanner(stage) {
@@ -1604,10 +1783,12 @@ async function startLiveScanner(stage) {
   var msgId = stage + 'LiveMsg';
   var hud = document.getElementById(stage + 'LiveHud');
 
+
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
     showMsg(msgId, '⚠️ Câmera ao vivo bloqueada neste modo de abertura. Use a aba <strong>🖼️ Foto / Galeria</strong> ou hospede o arquivo no GitHub Pages (HTTPS).', 'err');
     return;
   }
+
 
   try {
     stopLiveScanner(stage);
@@ -1622,9 +1803,11 @@ async function startLiveScanner(stage) {
     liveScanner[stage].stableHits = 0;
     liveScanner[stage].cooldown = 0;
 
+
     var sel = document.getElementById(stage + 'LiveSelect');
     var st = state.students[parseInt(sel.value, 10) || 0];
     hud.textContent = 'Mirando: ' + (st ? st.name : 'Estudante');
+
 
     liveScanner[stage].timer = setInterval(function() {
       scanLiveVideoTick(stage);
@@ -1633,6 +1816,7 @@ async function startLiveScanner(stage) {
     showMsg(msgId, '⚠️ Não foi possível iniciar a câmera: ' + err.message + '. Use <strong>🖼️ Foto / Galeria</strong>.', 'err');
   }
 }
+
 
 function stopLiveScanner(stage) {
   var sess = liveScanner[stage];
@@ -1645,11 +1829,13 @@ function stopLiveScanner(stage) {
   if (wrap) wrap.style.display = 'none';
 }
 
+
 function scanLiveVideoTick(stage) {
   var sess = liveScanner[stage];
   if (sess.cooldown > 0) { sess.cooldown--; return; }
   var video = document.getElementById(stage + 'Video');
   if (!video || video.readyState < 2 || !video.videoWidth) return;
+
 
   var scale = Math.min(1, 680 / Math.max(video.videoWidth, video.videoHeight));
   var w = Math.round(video.videoWidth * scale);
@@ -1658,6 +1844,7 @@ function scanLiveVideoTick(stage) {
   c.width = w; c.height = h;
   c.getContext('2d').drawImage(video, 0, 0, w, h);
 
+
   var det = extractBinaryAndBlobs(c);
   var hud = document.getElementById(stage + 'LiveHud');
   if (!det.quad) {
@@ -1665,9 +1852,11 @@ function scanLiveVideoTick(stage) {
     return;
   }
 
+
   var sig = Math.round(det.quad.tl.x / 18) + ':' + Math.round(det.quad.br.y / 18);
   if (sig === sess.lastSig) sess.stableHits++;
   else { sess.stableHits = 1; sess.lastSig = sig; }
+
 
   hud.textContent = '🎯 Âncoras travadas (' + sess.stableHits + '/2)... segure firme!';
   if (sess.stableHits >= 2) {
@@ -1676,6 +1865,7 @@ function scanLiveVideoTick(stage) {
     commitScannedCanvas(c, det, stage, true);
   }
 }
+
 
 function captureFrameNow(stage) {
   var video = document.getElementById(stage + 'Video');
@@ -1690,12 +1880,14 @@ function captureFrameNow(stage) {
   commitScannedCanvas(c, det, stage, false);
 }
 
+
 function commitScannedCanvas(canvas, det, stage, autoAdvance) {
   var sel = document.getElementById(stage + 'LiveSelect');
   var stIdx = parseInt(sel.value, 10) || 0;
   var st = state.students[stIdx];
   var msgId = stage + 'LiveMsg';
   var hud = document.getElementById(stage + 'LiveHud');
+
 
   omrSession[stage] = {
     canvas: canvas,
@@ -1706,17 +1898,20 @@ function commitScannedCanvas(canvas, det, stage, autoAdvance) {
     manualPts: []
   };
 
+
   if (st) {
     var thumb = makeEvidenceThumbnail(canvas);
     if (stage === 'pr1') st.pr1Photo = thumb;
     else st.recPhoto = thumb;
   }
 
+
   if (!det.quad) {
     showRawPreviewForManual(canvas, stage);
     showMsg(msgId, '⚠️ Âncoras não detectadas neste quadro. Toque em <strong>🎯 Ajustar 4 Cantos Manualmente</strong> abaixo ou aproxime o cartão.', 'err');
     return;
   }
+
 
   var res = decodeWithHomography(canvas, det.bin, det.quad, stage);
   var fullAns = res.answers.concat(Array(12).fill('')).slice(0, 12);
@@ -1728,9 +1923,11 @@ function commitScannedCanvas(canvas, det, stage, autoAdvance) {
   saveState();
   refreshAllViews();
 
+
   var infoTxt = '⚡ <strong>' + (st ? st.name : 'Cartão') + '</strong> lido + foto salva para auditoria!';
   if (res.alerts.length > 0) infoTxt += ' ⚠️ Conferir: ' + res.alerts.join(', ');
   showMsg(msgId, infoTxt, 'ok');
+
 
   if (autoAdvance && stIdx + 1 < state.students.length) {
     sel.value = String(stIdx + 1);
@@ -1740,6 +1937,7 @@ function commitScannedCanvas(canvas, det, stage, autoAdvance) {
   }
 }
 
+
 // ==================== LEITURA POR FOTO / GALERIA ====================
 function handleOmrFiles(evt, stage) {
   var files = evt.target.files;
@@ -1748,9 +1946,11 @@ function handleOmrFiles(evt, stage) {
   var startIdx = parseInt(sel.value, 10) || 0;
   var msgId = stage === 'pr1' ? 'pr1OmrMsg' : 'recOmrMsg';
 
+
   showMsg(msgId, '⏳ Processando ' + files.length + ' cartão(ões) e salvando evidências fotográficas...', 'info');
   processOmrBatch(Array.from(files), startIdx, stage, 0, [], []);
 }
+
 
 function processOmrBatch(files, startIdx, stage, idx, okList, warnList) {
   if (idx >= files.length) {
@@ -1763,12 +1963,14 @@ function processOmrBatch(files, startIdx, stage, idx, okList, warnList) {
     return;
   }
 
+
   var studentIdx = startIdx + idx;
   if (studentIdx >= state.students.length) {
     warnList.push('Foto ' + (idx + 1) + ': sem estudante na lista');
     processOmrBatch(files, startIdx, stage, idx + 1, okList, warnList);
     return;
   }
+
 
   var reader = new FileReader();
   reader.onload = function(e) {
@@ -1782,13 +1984,16 @@ function processOmrBatch(files, startIdx, stage, idx, okList, warnList) {
       c.width = w; c.height = h;
       c.getContext('2d').drawImage(img, 0, 0, w, h);
 
+
       var det = extractBinaryAndBlobs(c);
       omrSession[stage] = { canvas: c, bin: det.bin, w: w, h: h, studentIdx: studentIdx, manualPts: [] };
       var st = state.students[studentIdx];
 
+
       var thumb = makeEvidenceThumbnail(c);
       if (stage === 'pr1') st.pr1Photo = thumb;
       else st.recPhoto = thumb;
+
 
       if (!det.quad) {
         showRawPreviewForManual(c, stage);
@@ -1808,6 +2013,7 @@ function processOmrBatch(files, startIdx, stage, idx, okList, warnList) {
   reader.readAsDataURL(files[idx]);
 }
 
+
 function showRawPreviewForManual(srcCanvas, stage) {
   var wrap = document.getElementById(stage + 'OmrPreviewWrap');
   var out = document.getElementById(stage + 'OmrCanvas');
@@ -1818,6 +2024,7 @@ function showRawPreviewForManual(srcCanvas, stage) {
   wrap.style.display = 'block';
   leg.textContent = '⚠️ Toque no botão abaixo e clique nos 4 quadrados pretos';
 }
+
 
 function startManualCorners(stage) {
   var sess = omrSession[stage];
@@ -1831,6 +2038,7 @@ function startManualCorners(stage) {
   leg.innerHTML = '🎯 Toque nos <strong>4 quadrados pretos</strong> (1/4)';
 }
 
+
 function handleCanvasTap(evt, stage) {
   var sess = omrSession[stage];
   if (!sess || !sess.canvas || !sess.manualPts) return;
@@ -1840,6 +2048,7 @@ function handleCanvasTap(evt, stage) {
   var x = ((evt.clientX - rect.left) / rect.width) * sess.w;
   var y = ((evt.clientY - rect.top) / rect.height) * sess.h;
 
+
   sess.manualPts.push({ x: x, y: y });
   var ctx = out.getContext('2d');
   ctx.fillStyle = '#34d399';
@@ -1847,10 +2056,12 @@ function handleCanvasTap(evt, stage) {
   ctx.arc(x, y, 8, 0, Math.PI * 2);
   ctx.fill();
 
+
   if (sess.manualPts.length < 4) {
     leg.innerHTML = '🎯 Toque nos <strong>4 quadrados pretos</strong> (' + (sess.manualPts.length + 1) + '/4)';
     return;
   }
+
 
   var quad = sortFourCorners(sess.manualPts);
   sess.manualPts = [];
@@ -1868,6 +2079,7 @@ function handleCanvasTap(evt, stage) {
   }
 }
 
+
 function renderOmrPreview(srcCanvas, quad, circles, stage) {
   var wrap = document.getElementById(stage + 'OmrPreviewWrap');
   var out = document.getElementById(stage + 'OmrCanvas');
@@ -1876,6 +2088,7 @@ function renderOmrPreview(srcCanvas, quad, circles, stage) {
   out.height = srcCanvas.height;
   var ctx = out.getContext('2d');
   ctx.drawImage(srcCanvas, 0, 0);
+
 
   ctx.strokeStyle = '#10b981';
   ctx.lineWidth = 3;
@@ -1887,6 +2100,7 @@ function renderOmrPreview(srcCanvas, quad, circles, stage) {
   ctx.closePath();
   ctx.stroke();
 
+
   for (var i = 0; i < circles.length; i++) {
     var c = circles[i];
     ctx.beginPath();
@@ -1896,9 +2110,11 @@ function renderOmrPreview(srcCanvas, quad, circles, stage) {
     ctx.stroke();
   }
 
+
   wrap.style.display = 'block';
   leg.textContent = '✅ Homografia alinhada • Foto salva para auditoria';
 }
+
 
 // ==================== TECLADO RÁPIDO ====================
 function renderKeypad(stage) {
@@ -1906,19 +2122,24 @@ function renderKeypad(stage) {
   if (stIdx >= state.students.length) stIdx = 0;
   keypadState[stage].studentIdx = stIdx;
 
+
   var sel = document.getElementById(stage + 'KeypadStudent');
   if (sel) sel.value = String(stIdx);
+
 
   var strip = document.getElementById(stage + 'KeypadStrip');
   if (!strip || !state.students[stIdx]) return;
 
+
   var numQ = getNumQ();
   strip.className = 'strip-grid' + (numQ === 12 ? ' grid-12' : '');
+
 
   var st = state.students[stIdx];
   var ans = stage === 'pr1' ? st.pr1 : st.rec;
   var key = stage === 'pr1' ? state.keyPR1 : state.keyREC;
   var cursor = keypadState[stage].qIdx;
+
 
   var html = '';
   for (var q = 0; q < numQ; q++) {
@@ -1926,7 +2147,7 @@ function renderKeypad(stage) {
     var shortVal = val === 'BRANCO' ? '—' : val;
     var cls = 'strip-cell';
     if (q === cursor) cls += ' cursor';
-    else if (ans[q] && key[q]) cls += (ans[q] === key[q] ? ' ok' : ' err');
+    else if (key[q] && (ans[q] || key[q] === 'ANULADA')) cls += (isQuestionHit(ans[q], key[q]) ? ' ok' : ' err');
     html += '<div class="' + cls + '" onclick="setKeypadCursor(\'' + stage + '\',' + q + ')">'
           + '<span class="q-lbl">Q' + (q + 1 < 10 ? '0' : '') + (q + 1) + '</span>'
           + '<span class="q-val">' + shortVal + '</span></div>';
@@ -1934,12 +2155,14 @@ function renderKeypad(stage) {
   strip.innerHTML = html;
 }
 
+
 function selectKeypadStudent(stage) {
   var sel = document.getElementById(stage + 'KeypadStudent');
   keypadState[stage].studentIdx = parseInt(sel.value, 10) || 0;
   keypadState[stage].qIdx = 0;
   renderKeypad(stage);
 }
+
 
 function stepKeypadStudent(stage, delta) {
   var next = keypadState[stage].studentIdx + delta;
@@ -1950,10 +2173,12 @@ function stepKeypadStudent(stage, delta) {
   renderKeypad(stage);
 }
 
+
 function setKeypadCursor(stage, qIdx) {
   keypadState[stage].qIdx = qIdx;
   renderKeypad(stage);
 }
+
 
 function pressKeypad(stage, opt) {
   var stIdx = keypadState[stage].studentIdx;
@@ -1961,9 +2186,11 @@ function pressKeypad(stage, opt) {
   var st = state.students[stIdx];
   if (!st) return;
 
+
   var numQ = getNumQ();
   if (stage === 'pr1') st.pr1[qIdx] = opt;
   else st.rec[qIdx] = opt;
+
 
   if (qIdx < numQ - 1) {
     keypadState[stage].qIdx = qIdx + 1;
@@ -1975,6 +2202,7 @@ function pressKeypad(stage, opt) {
   refreshAllViews();
   renderKeypad(stage);
 }
+
 
 function backspaceKeypad(stage) {
   var stIdx = keypadState[stage].studentIdx;
@@ -1990,6 +2218,7 @@ function backspaceKeypad(stage) {
   renderKeypad(stage);
 }
 
+
 function clearStudentAnswers(stage) {
   var st = state.students[keypadState[stage].studentIdx];
   if (!st) return;
@@ -2001,11 +2230,13 @@ function clearStudentAnswers(stage) {
   renderKeypad(stage);
 }
 
+
 // ==================== BOLETINS E TERMÔMETRO ====================
 function refreshAllViews() {
   document.getElementById('studentCountBadge').textContent = state.students.length + ' alunos';
   var numQ = getNumQ();
   var is10 = state.examType === '10Q';
+
 
   var selectIds = ['pr1LiveSelect', 'pr1StartSelect', 'pr1KeypadStudent', 'recLiveSelect', 'recStartSelect', 'recKeypadStudent'];
   var optionsHtml = state.students.map(function(st, i) {
@@ -2020,15 +2251,18 @@ function refreshAllViews() {
     }
   }
 
+
   var sumAvg = 0, gradedCount = 0, maxCount = 0, recNeededCount = 0;
   var itemHits = Array(numQ).fill(0);
   var pr1Html = '';
   var recHtml = '';
 
+
   for (var i = 0; i < state.students.length; i++) {
     var st = state.students[i];
     var p = calcRegular(st);
     var r = calcRecovery(st);
+
 
     if (p.hasAny) {
       gradedCount++;
@@ -2041,11 +2275,13 @@ function refreshAllViews() {
       for (var q = 0; q < numQ; q++) if (p.itemCorrect[q]) itemHits[q]++;
     }
 
+
     var photoTag1 = st.pr1Photo ? ' <span class="photo-badge">📷 Foto</span>' : '';
     var alertBadge = (st.pr1Alerts && st.pr1Alerts.length > 0) ? ' • ⚠️ ' + st.pr1Alerts.join(', ') : '';
     var subText = p.hasAny
       ? ('Acertos: ' + p.totalHits + '/' + numQ + (is10 ? '' : ' • Geral: ' + fmt1(p.generalGrade)) + alertBadge)
       : 'Aguardando leitura';
+
 
     pr1Html += '<div class="student-item' + (alertBadge ? ' has-alert' : '') + '" onclick="openEditModal(\'pr1\',' + i + ')">'
       + '<div style="min-width:0;flex:1;">'
@@ -2054,10 +2290,12 @@ function refreshAllViews() {
       + '<div class="badges-row">' + renderGradePills(p.finalGrades, []) + '</div>'
       + '</div><span class="btn btn-soft btn-sm">Editar</span></div>';
 
+
     var photoTag2 = st.recPhoto ? ' <span class="photo-badge">📷 Foto</span>' : '';
     var recSub = r.hasAnyRec
       ? ('Válidos: ' + r.validHits + '/' + r.validQ + ' • Geral Rec: ' + fmt1(r.generalRec))
       : (p.finalGrades.some(function(g) { return g < 6.0; }) ? '⚠️ Em recuperação obrigatória' : 'Facultativa (notas ≥ 6,0)');
+
 
     recHtml += '<div class="student-item" onclick="openEditModal(\'rec\',' + i + ')">'
       + '<div style="min-width:0;flex:1;">'
@@ -2067,11 +2305,13 @@ function refreshAllViews() {
       + '</div><span class="btn btn-soft btn-sm">Editar</span></div>';
   }
 
+
   document.getElementById('statAvgPR1').textContent = gradedCount > 0 ? fmt1(sumAvg / gradedCount) : '0,0';
   document.getElementById('statMaxPR1').textContent = String(maxCount);
   document.getElementById('statRecCount').textContent = String(recNeededCount);
   document.getElementById('pr1StudentsList').innerHTML = pr1Html;
   document.getElementById('recStudentsList').innerHTML = recHtml;
+
 
   var thermoEl = document.getElementById('thermometerList');
   if (gradedCount === 0) {
@@ -2091,6 +2331,7 @@ function refreshAllViews() {
   }
 }
 
+
 function renderGradePills(grades, lockedArr) {
   var is10 = state.examType === '10Q';
   var out = '';
@@ -2108,6 +2349,7 @@ function renderGradePills(grades, lockedArr) {
   return out;
 }
 
+
 // ==================== MODAL DE CONFERÊNCIA ====================
 function openEditModal(stage, studentIdx) {
   modalContext = { stage: stage, studentIdx: studentIdx };
@@ -2119,6 +2361,7 @@ function openEditModal(stage, studentIdx) {
   var alerts = stage === 'pr1' ? st.pr1Alerts : st.recAlerts;
   document.getElementById('modalAlertText').textContent = (alerts && alerts.length) ? ('⚠️ Alertas: ' + alerts.join(', ')) : '';
 
+
   var photoData = stage === 'pr1' ? st.pr1Photo : st.recPhoto;
   var photoBox = document.getElementById('modalPhotoBox');
   var photoImg = document.getElementById('modalPhotoImg');
@@ -2129,14 +2372,15 @@ function openEditModal(stage, studentIdx) {
     photoBox.style.display = 'none';
   }
 
+
   var ans = stage === 'pr1' ? st.pr1 : st.rec;
   var key = stage === 'pr1' ? state.keyPR1 : state.keyREC;
   var html = '';
   for (var q = 0; q < numQ; q++) {
     var tag = is10 ? (state.singleSubject || 'Mat.') : DISCIPLINES[Math.floor(q / 3)].code;
     var qLabel = 'Q' + (q + 1 < 10 ? '0' : '') + (q + 1) + ' (' + tag + ')';
-    var keyHint = key[q] ? ('Gab: ' + key[q]) : '';
-    html += '<div class="q-row"><span class="q-num" style="width:98px;">' + qLabel + '<br><small style="color:var(--muted);font-weight:600;">' + keyHint + '</small></span><div class="opt-group">';
+    var keyHint = key[q] ? ('Gab: ' + (key[q] === 'ANULADA' ? 'ANULADA (Ponto p/ todos)' : key[q])) : '';
+    html += '<div class="q-row"><span class="q-num" style="width:118px;">' + qLabel + '<br><small style="color:var(--muted);font-weight:600;">' + keyHint + '</small></span><div class="opt-group">';
     for (var o = 0; o < OPTS.length; o++) {
       var opt = OPTS[o];
       var sel = ans[q] === opt ? ' selected' : '';
@@ -2148,6 +2392,7 @@ function openEditModal(stage, studentIdx) {
   document.getElementById('editModal').classList.add('open');
 }
 
+
 function toggleModalAns(qIdx, opt) {
   var st = state.students[modalContext.studentIdx];
   var arr = modalContext.stage === 'pr1' ? st.pr1 : st.rec;
@@ -2157,7 +2402,9 @@ function toggleModalAns(qIdx, opt) {
   refreshAllViews();
 }
 
+
 function closeEditModal() { document.getElementById('editModal').classList.remove('open'); }
+
 
 // ==================== SIMULAÇÃO TRI (3PL — 1..10 OU 12 ITENS) ====================
 function computeTRIData() {
@@ -2167,13 +2414,16 @@ function computeTRIData() {
     return { idx: idx, st: st, res: calcRegular(st) };
   }).filter(function(item) { return item.res.hasAny; });
 
+
   if (activeStudents.length < 2) return null;
+
 
   var N = activeStudents.length;
   var cParam = 0.20;
   var D = 1.7;
   var sorted = activeStudents.slice().sort(function(a, b) { return b.res.totalHits - a.res.totalHits; });
   var kGroup = Math.max(1, Math.floor(N * 0.35));
+
 
   var items = [];
   for (var j = 0; j < numQ; j++) {
@@ -2183,6 +2433,7 @@ function computeTRIData() {
     var pStar = Math.min(0.94, Math.max(0.06, (pAll - cParam) / (1 - cParam)));
     var b = Math.max(-2.5, Math.min(2.5, -Math.log(pStar / (1 - pStar)) / D));
 
+
     var topHits = 0, botHits = 0;
     for (var t = 0; t < kGroup; t++) {
       if (sorted[t].res.itemCorrect[j]) topHits++;
@@ -2190,6 +2441,7 @@ function computeTRIData() {
     }
     var discIndex = (topHits - botHits) / kGroup;
     var a = Math.max(0.65, Math.min(2.2, 0.85 + discIndex * 1.35));
+
 
     items.push({
       q: j + 1,
@@ -2203,11 +2455,13 @@ function computeTRIData() {
     });
   }
 
+
   var quad = [];
   for (var q = -35; q <= 35; q++) {
     var th = q * 0.1;
     quad.push({ th: th, prior: Math.exp(-0.5 * th * th) });
   }
+
 
   var scores = [];
   for (var s = 0; s < activeStudents.length; s++) {
@@ -2231,6 +2485,7 @@ function computeTRIData() {
     var tri0to10 = Math.round(Math.max(0, Math.min(10, 5.0 + 2.5 * thetaHat)) * 100) / 100;
     var tct0to10 = Math.round(((activeStudents[s].res.totalHits / numQ) * 10) * 100) / 100;
 
+
     scores.push({
       st: activeStudents[s].st,
       name: activeStudents[s].st.name,
@@ -2245,7 +2500,7 @@ function computeTRIData() {
     });
   }
 
-  // Ranks TRI e TCT
+
   var byTri = scores.slice().sort(function(a, b) { return b.theta - a.theta; });
   var byTct = scores.slice().sort(function(a, b) { return b.hits - a.hits; });
   for (var k = 0; k < scores.length; k++) {
@@ -2253,9 +2508,11 @@ function computeTRIData() {
     scores[k].rankTct = byTct.findIndex(function(x) { return x.name === scores[k].name; }) + 1;
   }
 
+
   state.triCache = { items: items, scores: scores };
   return state.triCache;
 }
+
 
 function runTRI() {
   var numQ = getNumQ();
@@ -2267,6 +2524,7 @@ function runTRI() {
   var items = data.items;
   var scores = data.scores;
 
+
   var iHtml = '<tr><th>Item</th><th>Matéria</th><th>Acerto</th><th>Discrim. (a)</th><th>Dific. (b)</th></tr>';
   for (var x = 0; x < items.length; x++) {
     iHtml += '<tr><td><strong>Q' + (items[x].q < 10 ? '0' : '') + items[x].q + '</strong></td>'
@@ -2277,6 +2535,7 @@ function runTRI() {
   }
   document.getElementById('triItemsTable').innerHTML = iHtml;
   document.getElementById('triItemsCard').style.display = 'block';
+
 
   var sHtml = '<tr><th>Estudante</th><th>Ac.</th><th>TCT</th><th>ENEM</th><th>TRI (0-10)</th></tr>';
   for (var y = 0; y < scores.length; y++) {
@@ -2291,6 +2550,7 @@ function runTRI() {
   showMsg('triMsg', '✅ Simulação TRI 3PL concluída para ' + scores.length + ' estudantes.', 'ok');
 }
 
+
 // ==================== GERADOR NATIVO DE EXCEL (.XLSX) 100% OFFLINE ====================
 var CRC_TABLE = (function() {
   var tbl = new Uint32Array(256);
@@ -2302,6 +2562,7 @@ var CRC_TABLE = (function() {
   return tbl;
 })();
 
+
 function crc32(bytes) {
   var crc = 0xFFFFFFFF;
   for (var i = 0; i < bytes.length; i++) {
@@ -2310,9 +2571,11 @@ function crc32(bytes) {
   return (crc ^ 0xFFFFFFFF) >>> 0;
 }
 
+
 function strToUtf8(str) {
   return new TextEncoder().encode(str);
 }
+
 
 function base64ToBytes(dataUrl) {
   var b64 = dataUrl.split(',')[1] || '';
@@ -2322,16 +2585,19 @@ function base64ToBytes(dataUrl) {
   return out;
 }
 
+
 function buildZipBlob(files) {
   var localParts = [];
   var centralParts = [];
   var offset = 0;
+
 
   for (var i = 0; i < files.length; i++) {
     var nameBytes = strToUtf8(files[i].name);
     var dataBytes = files[i].data;
     var crc = crc32(dataBytes);
     var size = dataBytes.length;
+
 
     var lh = new Uint8Array(30 + nameBytes.length);
     var dv = new DataView(lh.buffer);
@@ -2348,7 +2614,9 @@ function buildZipBlob(files) {
     dv.setUint16(28, 0, true);
     lh.set(nameBytes, 30);
 
+
     localParts.push(lh, dataBytes);
+
 
     var cd = new Uint8Array(46 + nameBytes.length);
     var cdv = new DataView(cd.buffer);
@@ -2371,9 +2639,11 @@ function buildZipBlob(files) {
     cdv.setUint32(42, offset, true);
     cd.set(nameBytes, 46);
 
+
     centralParts.push(cd);
     offset += lh.length + size;
   }
+
 
   var cdSize = centralParts.reduce(function(acc, p) { return acc + p.length; }, 0);
   var eocd = new Uint8Array(22);
@@ -2387,10 +2657,12 @@ function buildZipBlob(files) {
   edv.setUint32(16, offset, true);
   edv.setUint16(20, 0, true);
 
+
   return new Blob(localParts.concat(centralParts, [eocd]), {
     type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
   });
 }
+
 
 function xmlEsc(s) {
   return String(s === null || s === undefined ? '' : s)
@@ -2399,6 +2671,7 @@ function xmlEsc(s) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 }
+
 
 function colLetter(idx1) {
   var s = '';
@@ -2410,21 +2683,25 @@ function colLetter(idx1) {
   return s;
 }
 
+
 function cellStr(colIdx, rowIdx, val, styleIdx) {
   var ref = colLetter(colIdx) + rowIdx;
   return '<c r="' + ref + '" s="' + (styleIdx || 0) + '" t="inlineStr"><is><t>' + xmlEsc(val) + '</t></is></c>';
 }
+
 
 function cellNum(colIdx, rowIdx, val, styleIdx) {
   var ref = colLetter(colIdx) + rowIdx;
   return '<c r="' + ref + '" s="' + (styleIdx || 0) + '"><v>' + Number(val) + '</v></c>';
 }
 
+
 function cellFormula(colIdx, rowIdx, formula, cachedVal, styleIdx, isStrResult) {
   var ref = colLetter(colIdx) + rowIdx;
   var tAttr = isStrResult ? ' t="str"' : '';
   return '<c r="' + ref + '" s="' + (styleIdx || 0) + '"' + tAttr + '><f>' + xmlEsc(formula) + '</f><v>' + xmlEsc(cachedVal) + '</v></c>';
 }
+
 
 function buildStylesXml() {
   return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
@@ -2483,12 +2760,14 @@ function buildStylesXml() {
     + '</styleSheet>';
 }
 
+
 function buildWorksheetXml(rowsXml, colWidths, merges, drawingRid) {
   var colsXml = '<cols>';
   for (var i = 0; i < colWidths.length; i++) {
     colsXml += '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + colWidths[i] + '" customWidth="1"/>';
   }
   colsXml += '</cols>';
+
 
   var mergeXml = '';
   if (merges && merges.length > 0) {
@@ -2497,7 +2776,9 @@ function buildWorksheetXml(rowsXml, colWidths, merges, drawingRid) {
       + '</mergeCells>';
   }
 
+
   var drawXml = drawingRid ? ('<drawing r:id="' + drawingRid + '"/>') : '';
+
 
   return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
     + '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
@@ -2507,6 +2788,7 @@ function buildWorksheetXml(rowsXml, colWidths, merges, drawingRid) {
     + drawXml
     + '</worksheet>';
 }
+
 
 function buildBarChartXml(title, sheetName, catRange, seriesList, stackedPercent) {
   var grouping = stackedPercent ? 'percentStacked' : 'clustered';
@@ -2522,6 +2804,7 @@ function buildBarChartXml(title, sheetName, catRange, seriesList, stackedPercent
       + '<c:val><c:numRef><c:f>\'' + xmlEsc(sheetName) + '\'!' + s.valRange + '</c:f></c:numRef></c:val>'
       + '</c:ser>';
   }
+
 
   return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
     + '<c:chartSpace xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
@@ -2539,6 +2822,7 @@ function buildBarChartXml(title, sheetName, catRange, seriesList, stackedPercent
     + '</c:chartSpace>';
 }
 
+
 function buildChartDrawingXml(fromCol, fromRow, toCol, toRow, chartRid) {
   return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
     + '<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
@@ -2554,6 +2838,7 @@ function buildChartDrawingXml(fromCol, fromRow, toCol, toRow, chartRid) {
     + '</xdr:twoCellAnchor>'
     + '</xdr:wsDr>';
 }
+
 
 function buildPhotoDrawingXml(anchors) {
   var body = '';
@@ -2581,11 +2866,13 @@ function buildPhotoDrawingXml(anchors) {
     + '</xdr:wsDr>';
 }
 
+
 function exportExcelWorkbook(stage) {
   if (stage === 'tri') {
     exportTriExcel();
     return;
   }
+
 
   var isRec = stage === 'rec';
   var numQ = getNumQ();
@@ -2594,6 +2881,7 @@ function exportExcelWorkbook(stage) {
   var students = state.students;
   var N = students.length;
 
+
   // ==================== ABA 2: Gabarito e Respostas ====================
   var s2Rows = '';
   s2Rows += '<row r="1" ht="24" customHeight="1">' + cellStr(1, 1, 'GABARITO OFICIAL E MATRIZ DE RESPOSTAS LIDAS (' + (isRec ? 'RECUPERAÇÃO 2.0' : 'PR1 / REGULAR') + ') — ' + state.classTitle, 1) + '</row>';
@@ -2601,9 +2889,11 @@ function exportExcelWorkbook(stage) {
   for (var q = 0; q < numQ; q++) h2 += cellStr(q + 2, 2, 'Q' + (q + 1 < 10 ? '0' : '') + (q + 1), 2);
   s2Rows += '<row r="2" ht="22" customHeight="1">' + h2 + '</row>';
 
+
   var gabRow = cellStr(1, 3, 'GABARITO OFICIAL', 13);
   for (var q2 = 0; q2 < numQ; q2++) gabRow += cellStr(q2 + 2, 3, keyArr[q2] || '-', 13);
   s2Rows += '<row r="3" ht="20" customHeight="1">' + gabRow + '</row>';
+
 
   for (var i = 0; i < N; i++) {
     var rIdx = i + 4;
@@ -2617,7 +2907,7 @@ function exportExcelWorkbook(stage) {
       var val = isLocked ? 'BLOQ' : (ans[q3] || 'BRANCO');
       var stStyle = 4;
       if (isLocked) stStyle = 12;
-      else if (keyArr[q3] && ans[q3] === keyArr[q3]) stStyle = 11;
+      else if (keyArr[q3] === 'ANULADA' || (keyArr[q3] && ans[q3] === keyArr[q3])) stStyle = 11;
       else if (ans[q3]) stStyle = 10;
       rowXml += cellStr(q3 + 2, rIdx, val, stStyle);
     }
@@ -2626,15 +2916,16 @@ function exportExcelWorkbook(stage) {
   var s2Widths = [30].concat(Array(numQ).fill(7));
   var sheet2Xml = buildWorksheetXml(s2Rows, s2Widths, ['A1:' + colLetter(numQ + 1) + '1'], null);
 
+
   // ==================== ABA 1: Resumo e Notas (com Fórmulas Ativas) ====================
   var s1Rows = '';
   if (!isRec && !is10) {
-    // PR1 12Q
     s1Rows += '<row r="1" ht="24" customHeight="1">' + cellStr(1, 1, 'RESUMO E NOTAS FINAIS — PR1 MULTIDISCIPLINAR (CRITÉRIO DE MAIOR BENEFÍCIO) • ' + state.classTitle, 1) + '</row>';
     var cols1 = ['Estudante','Acertos BIO','Acertos FIS','Acertos MAT','Acertos QUI','Total (de 12)','Nota Geral','Nota Final BIO','Nota Final FIS','Nota Final MAT','Nota Final QUI','Matérias em Recuperação (<6,0)','Auditoria Visual'];
     var h1 = '';
     for (var c = 0; c < cols1.length; c++) h1 += cellStr(c + 1, 2, cols1[c], 2);
     s1Rows += '<row r="2" ht="26" customHeight="1">' + h1 + '</row>';
+
 
     for (var i1 = 0; i1 < N; i1++) {
       var r1 = i1 + 3;
@@ -2646,12 +2937,15 @@ function exportExcelWorkbook(stage) {
       var fM = 'IF(\'Gabarito e Respostas\'!H' + s2r + '=\'Gabarito e Respostas\'!$H$3,1,0)+IF(\'Gabarito e Respostas\'!I' + s2r + '=\'Gabarito e Respostas\'!$I$3,1,0)+IF(\'Gabarito e Respostas\'!J' + s2r + '=\'Gabarito e Respostas\'!$J$3,1,0)';
       var fQ = 'IF(\'Gabarito e Respostas\'!K' + s2r + '=\'Gabarito e Respostas\'!$K$3,1,0)+IF(\'Gabarito e Respostas\'!L' + s2r + '=\'Gabarito e Respostas\'!$L$3,1,0)+IF(\'Gabarito e Respostas\'!M' + s2r + '=\'Gabarito e Respostas\'!$M$3,1,0)';
 
+
       var recList = [];
       for (var b = 0; b < 4; b++) if (p1.finalGrades[b] < 6.0) recList.push(DISCIPLINES[b].code);
       var recText = recList.length ? recList.join(', ') : 'Aprovado em todas';
       var audText = (st1.pr1Alerts && st1.pr1Alerts.length) ? st1.pr1Alerts.join('; ') : 'OK';
 
+
       var fRecStatus = 'IF(AND(H' + r1 + '>=6,I' + r1 + '>=6,J' + r1 + '>=6,K' + r1 + '>=6),"Aprovado em todas",TRIM(IF(H' + r1 + '<6,"BIO ","")&IF(I' + r1 + '<6,"FIS ","")&IF(J' + r1 + '<6,"MAT ","")&IF(K' + r1 + '<6,"QUI","")))';
+
 
       var rx = cellStr(1, r1, st1.name, 3)
         + cellFormula(2, r1, fB, p1.blockHits[0], 4, false)
@@ -2672,12 +2966,12 @@ function exportExcelWorkbook(stage) {
     s1Rows += '<row r="' + footR1 + '" ht="20" customHeight="1">' + cellStr(1, footR1, 'Idealizado por Prof. Renato C Rocha - Todos os direitos reservados', 13) + '</row>';
     var sheet1Xml = buildWorksheetXml(s1Rows, [28,11,11,11,11,12,11,13,13,13,13,24,18], ['A1:M1', 'A' + footR1 + ':M' + footR1], null);
   } else if (isRec && !is10) {
-    // Recuperação 2.0 (12Q com Teto Proporcional Ajustado)
     s1Rows += '<row r="1" ht="24" customHeight="1">' + cellStr(1, 1, 'RESUMO E NOTAS — RECUPERAÇÃO PARALELA 2.0 (TETO PROPORCIONAL 83,3%) • ' + state.classTitle, 1) + '</row>';
     var colsR = ['Estudante','Bloqueados (10,0)','Acertos BIO','Acertos FIS','Acertos MAT','Acertos QUI','Acertos Válidos','Q_válidas','Nota Geral Rec','Rec BIO','Rec FIS','Rec MAT','Rec QUI','Auditoria Visual'];
     var hR = '';
     for (var cr = 0; cr < colsR.length; cr++) hR += cellStr(cr + 1, 2, colsR[cr], 2);
     s1Rows += '<row r="2" ht="26" customHeight="1">' + hR + '</row>';
+
 
     for (var ir = 0; ir < N; ir++) {
       var rr = ir + 3;
@@ -2685,14 +2979,17 @@ function exportExcelWorkbook(stage) {
       var str = students[ir];
       var rRes = calcRecovery(str);
 
+
       var bloqNames = [];
       for (var b0 = 0; b0 < 4; b0++) if (rRes.locked[b0]) bloqNames.push(DISCIPLINES[b0].code);
       var bloqStr = bloqNames.length ? bloqNames.join(', ') : 'Nenhum';
+
 
       var fBR = rRes.locked[0] ? '0' : ('IF(\'Gabarito e Respostas\'!B' + s2rr + '=\'Gabarito e Respostas\'!$B$3,1,0)+IF(\'Gabarito e Respostas\'!C' + s2rr + '=\'Gabarito e Respostas\'!$C$3,1,0)+IF(\'Gabarito e Respostas\'!D' + s2rr + '=\'Gabarito e Respostas\'!$D$3,1,0)');
       var fFR = rRes.locked[1] ? '0' : ('IF(\'Gabarito e Respostas\'!E' + s2rr + '=\'Gabarito e Respostas\'!$E$3,1,0)+IF(\'Gabarito e Respostas\'!F' + s2rr + '=\'Gabarito e Respostas\'!$F$3,1,0)+IF(\'Gabarito e Respostas\'!G' + s2rr + '=\'Gabarito e Respostas\'!$G$3,1,0)');
       var fMR = rRes.locked[2] ? '0' : ('IF(\'Gabarito e Respostas\'!H' + s2rr + '=\'Gabarito e Respostas\'!$H$3,1,0)+IF(\'Gabarito e Respostas\'!I' + s2rr + '=\'Gabarito e Respostas\'!$I$3,1,0)+IF(\'Gabarito e Respostas\'!J' + s2rr + '=\'Gabarito e Respostas\'!$J$3,1,0)');
       var fQR = rRes.locked[3] ? '0' : ('IF(\'Gabarito e Respostas\'!K' + s2rr + '=\'Gabarito e Respostas\'!$K$3,1,0)+IF(\'Gabarito e Respostas\'!L' + s2rr + '=\'Gabarito e Respostas\'!$L$3,1,0)+IF(\'Gabarito e Respostas\'!M' + s2rr + '=\'Gabarito e Respostas\'!$M$3,1,0)');
+
 
       var rxr = cellStr(1, rr, str.name, 3)
         + cellStr(2, rr, bloqStr, bloqNames.length ? 12 : 4)
@@ -2703,6 +3000,7 @@ function exportExcelWorkbook(stage) {
         + cellNum(7, rr, rRes.validHits, 4)
         + cellNum(8, rr, rRes.validQ, 4)
         + cellFormula(9, rr, 'IF(H' + rr + '>0,ROUND(MIN((G' + rr + '/H' + rr + ')*12,10),1),0)', rRes.generalRec, 5, false);
+
 
       var blockCols = ['C', 'D', 'E', 'F'];
       for (var b4 = 0; b4 < 4; b4++) {
@@ -2725,13 +3023,13 @@ function exportExcelWorkbook(stage) {
     s1Rows += '<row r="' + footRR + '" ht="20" customHeight="1">' + cellStr(1, footRR, 'Idealizado por Prof. Renato C Rocha - Todos os direitos reservados', 13) + '</row>';
     var sheet1Xml = buildWorksheetXml(s1Rows, [28,15,10,10,10,10,13,10,13,11,11,11,11,18], ['A1:N1', 'A' + footRR + ':N' + footRR], null);
   } else {
-    // Modo 1 a 10Q (Disciplina Única)
     var subj = state.singleSubject || 'Disciplina';
     s1Rows += '<row r="1" ht="24" customHeight="1">' + cellStr(1, 1, 'RESUMO E NOTAS — ' + subj.toUpperCase() + ' (' + numQ + ' QUESTÕES) • ' + state.classTitle, 1) + '</row>';
     var cols10 = ['Estudante', 'Acertos (de ' + numQ + ')', 'Nota Regular', 'Nota Recuperação', 'Nota Definitiva', 'Situação', 'Auditoria Visual'];
     var h10 = '';
     for (var c10 = 0; c10 < cols10.length; c10++) h10 += cellStr(c10 + 1, 2, cols10[c10], 2);
     s1Rows += '<row r="2" ht="24" customHeight="1">' + h10 + '</row>';
+
 
     for (var i10 = 0; i10 < N; i10++) {
       var r10 = i10 + 3;
@@ -2740,16 +3038,18 @@ function exportExcelWorkbook(stage) {
       var p10 = calcRegular(st10);
       var rec10 = calcRecovery(st10);
 
+
       var terms = [];
       for (var q10 = 0; q10 < numQ; q10++) {
         var cl = colLetter(q10 + 2);
-        terms.push('IF(\'Gabarito e Respostas\'!' + cl + s2r10 + '=\'Gabarito e Respostas\'!$' + cl + '$3,1,0)');
+        terms.push('IF(OR(\'Gabarito e Respostas\'!$' + cl + '$3="ANULADA",\'Gabarito e Respostas\'!' + cl + s2r10 + '=\'Gabarito e Respostas\'!$' + cl + '$3),1,0)');
       }
       var fHits10 = terms.join('+');
       var regG = p10.finalGrades[0];
       var defG = rec10.finalGrades[0];
       var stAud = isRec ? st10.recAlerts : st10.pr1Alerts;
       var aud10 = (stAud && stAud.length) ? stAud.join('; ') : 'OK';
+
 
       var rx10 = cellStr(1, r10, st10.name, 3)
         + cellFormula(2, r10, fHits10, isRec ? rec10.validHits : p10.totalHits, 4, false)
@@ -2765,6 +3065,7 @@ function exportExcelWorkbook(stage) {
     var sheet1Xml = buildWorksheetXml(s1Rows, [30, 14, 14, 16, 15, 16, 20], ['A1:G1', 'A' + footR10 + ':G' + footR10], null);
   }
 
+
   // ==================== ABA 3: Análise de Questões + Gráfico ====================
   var qStats = [];
   for (var q4 = 0; q4 < numQ; q4++) {
@@ -2773,11 +3074,13 @@ function exportExcelWorkbook(stage) {
     var validPart = 0, hitsQ = 0, errsQ = 0;
     var distCounts = { A: 0, B: 0, C: 0, D: 0, E: 0, BRANCO: 0, DUPLA: 0 };
 
+
     for (var sIdx = 0; sIdx < N; sIdx++) {
       var stQ = students[sIdx];
       var regQ = calcRegular(stQ);
       var recQ = calcRecovery(stQ);
       var ansQ = isRec ? stQ.rec : stQ.pr1;
+
 
       if (isRec) {
         if (!is10 && (recQ.locked[bIdx4] || recQ.optionalBlank[bIdx4] || !recQ.hasAnyRec)) continue;
@@ -2786,9 +3089,10 @@ function exportExcelWorkbook(stage) {
         if (!regQ.hasAny) continue;
       }
 
+
       validPart++;
       var marked = ansQ[q4] || 'BRANCO';
-      if (keyArr[q4] && marked === keyArr[q4]) {
+      if (isQuestionHit(marked, keyArr[q4])) {
         hitsQ++;
       } else {
         errsQ++;
@@ -2796,8 +3100,10 @@ function exportExcelWorkbook(stage) {
       }
     }
 
+
     var pctHit = validPart > 0 ? (hitsQ / validPart) : 0;
     var pctErr = validPart > 0 ? (errsQ / validPart) : 0;
+
 
     var topDist = 'Nenhum';
     var topDistN = 0;
@@ -2808,7 +3114,8 @@ function exportExcelWorkbook(stage) {
         topDist = dKeys[dk];
       }
     }
-    var distLabel = topDistN > 0 ? ('Alt. ' + topDist + ' (' + topDistN + ' alunos)') : 'Sem erros';
+    var distLabel = keyArr[q4] === 'ANULADA' ? 'Questão anulada' : (topDistN > 0 ? ('Alt. ' + topDist + ' (' + topDistN + ' alunos)') : 'Sem erros');
+
 
     qStats.push({
       qLabel: 'Q' + (q4 + 1 < 10 ? '0' : '') + (q4 + 1),
@@ -2823,8 +3130,10 @@ function exportExcelWorkbook(stage) {
     });
   }
 
+
   var byErr = qStats.slice().sort(function(a, b) { return b.pctErr - a.pctErr; });
   var byHit = qStats.slice().sort(function(a, b) { return b.pctHit - a.pctHit; });
+
 
   var s3Rows = '';
   s3Rows += '<row r="1" ht="24" customHeight="1">' + cellStr(1, 1, 'ANÁLISE ESTATÍSTICA POR QUESTÃO — MAIS ERRADAS E MAIS ACERTADAS', 1) + '</row>';
@@ -2833,6 +3142,7 @@ function exportExcelWorkbook(stage) {
     + cellStr(9, 2, '2. RANKING: QUESTÕES MAIS ERRADAS (MAIOR PARA MENOR ERRO)', 13)
     + '</row>';
 
+
   var h3Left = ['Questão','Matéria','Gabarito','Acertos','Erros','% Acerto','% Erro'];
   var h3Right = ['Rank','Questão','Matéria','Qtd. Erros','% de Erro','Distrator Mais Marcado'];
   var r3Hdr = '';
@@ -2840,10 +3150,12 @@ function exportExcelWorkbook(stage) {
   for (var hr = 0; hr < h3Right.length; hr++) r3Hdr += cellStr(hr + 9, 3, h3Right[hr], 2);
   s3Rows += '<row r="3" ht="22" customHeight="1">' + r3Hdr + '</row>';
 
+
   var maxRows3 = numQ * 2 + 4;
   for (var row3 = 0; row3 < maxRows3; row3++) {
     var excelR = row3 + 4;
     var rowXml3 = '';
+
 
     if (row3 < numQ) {
       var qs = qStats[row3];
@@ -2855,6 +3167,7 @@ function exportExcelWorkbook(stage) {
         + cellFormula(6, excelR, 'IF((D' + excelR + '+E' + excelR + ')>0,D' + excelR + '/(D' + excelR + '+E' + excelR + '),0)', qs.pctHit, 7, false)
         + cellFormula(7, excelR, 'IF((D' + excelR + '+E' + excelR + ')>0,E' + excelR + '/(D' + excelR + '+E' + excelR + '),0)', qs.pctErr, 7, false);
     }
+
 
     if (row3 < numQ) {
       var qe = byErr[row3];
@@ -2881,8 +3194,10 @@ function exportExcelWorkbook(stage) {
         + cellNum(13, excelR, qh.pctHit, hIdx < 3 ? 8 : 7);
     }
 
+
     if (rowXml3) s3Rows += '<row r="' + excelR + '" ht="19" customHeight="1">' + rowXml3 + '</row>';
   }
+
 
   var merges3 = [
     'A1:N1',
@@ -2903,6 +3218,7 @@ function exportExcelWorkbook(stage) {
   var drawing1Xml = buildChartDrawingXml(0, numQ + 4, 7, numQ + 20, 'rId1');
   var sheet3Xml = buildWorksheetXml(s3Rows, [10,14,10,10,10,11,11,3,8,10,14,12,12,24], merges3, 'rId1');
 
+
   // ==================== ABA 4: Desempenho por Matéria + Gráfico ====================
   var qEndTwoDigits = (numQ < 10 ? '0' : '') + numQ;
   var subjs = is10
@@ -2913,6 +3229,7 @@ function exportExcelWorkbook(stage) {
         { name: 'Matemática', rangeText: 'Itens 07 a 09', qStart: 6, qCount: 3, bIdx: 2 },
         { name: 'Química', rangeText: 'Itens 10 a 12', qStart: 9, qCount: 3, bIdx: 3 }
       ];
+
 
   var subjStats = subjs.map(function(sb) {
     var totH = 0, totE = 0, partS = 0;
@@ -2940,20 +3257,24 @@ function exportExcelWorkbook(stage) {
     return Object.assign({}, sb, { totH: totH, totE: totE, avgHits: avgHits, avgGrade: avgGrade, pct: pct });
   });
 
+
   var rankedSubjs = subjStats.slice().sort(function(a, b) { return b.pct - a.pct; });
   var bestSubj = rankedSubjs[0];
   var highlightBanner = 'MATÉRIA COM MELHOR DESEMPENHO NA TURMA: ' + bestSubj.name.toUpperCase()
     + ' (' + (bestSubj.pct * 100).toFixed(1).replace('.', ',') + '% de aproveitamento | Nota média '
     + bestSubj.avgGrade.toFixed(2).replace('.', ',') + ' / 10,00)';
 
+
   var s4Rows = '';
   s4Rows += '<row r="1" ht="24" customHeight="1">' + cellStr(1, 1, 'ANÁLISE COMPARATIVA POR MATÉRIA — ' + state.classTitle.toUpperCase(), 1) + '</row>';
   s4Rows += '<row r="2" ht="22" customHeight="1">' + cellStr(1, 2, highlightBanner, 11) + '</row>';
+
 
   var h4 = ['Matéria','Itens na Prova','Total Acertos','Total Erros','Média Acertos','Nota Média (0 a 10)','% Aproveitamento','Classificação'];
   var r4Hdr = '';
   for (var c4 = 0; c4 < h4.length; c4++) r4Hdr += cellStr(c4 + 1, 4, h4[c4], 2);
   s4Rows += '<row r="4" ht="24" customHeight="1">' + r4Hdr + '</row>';
+
 
   for (var sbIdx = 0; sbIdx < subjStats.length; sbIdx++) {
     var r4 = 5 + sbIdx;
@@ -2971,11 +3292,13 @@ function exportExcelWorkbook(stage) {
     s4Rows += '<row r="' + r4 + '" ht="20" customHeight="1">' + rx4 + '</row>';
   }
 
+
   var totRow4 = 5 + subjStats.length;
   var endSubjR = totRow4 - 1;
   var sumH = subjStats.reduce(function(a, b) { return a + b.totH; }, 0);
   var sumE = subjStats.reduce(function(a, b) { return a + b.totE; }, 0);
   var totPct = (sumH + sumE) > 0 ? (sumH / (sumH + sumE)) : 0;
+
 
   var rxTot4 = cellStr(1, totRow4, 'TOTAL (PROVA COMPLETA)', 13)
     + cellStr(2, totRow4, numQ + ' questões', 13)
@@ -2987,6 +3310,7 @@ function exportExcelWorkbook(stage) {
     + cellStr(8, totRow4, '—', 13);
   s4Rows += '<row r="' + totRow4 + '" ht="21" customHeight="1">' + rxTot4 + '</row>';
 
+
   var indStart = totRow4 + 2;
   s4Rows += '<row r="' + indStart + '" ht="22" customHeight="1">' + cellStr(1, indStart, 'DESEMPENHO INDIVIDUAL POR MATÉRIA (ACERTOS E APROVEITAMENTO)', 13) + '</row>';
   var indHdrR = indStart + 1;
@@ -2997,12 +3321,14 @@ function exportExcelWorkbook(stage) {
   for (var ic = 0; ic < indCols.length; ic++) r4IndHdr += cellStr(ic + 1, indHdrR, indCols[ic], 2);
   s4Rows += '<row r="' + indHdrR + '" ht="24" customHeight="1">' + r4IndHdr + '</row>';
 
+
   for (var si = 0; si < N; si++) {
     var ir4 = indHdrR + 1 + si;
     var stI = students[si];
     var pI = calcRegular(stI);
     var rI = calcRecovery(stI);
     var rowInd = cellStr(1, ir4, stI.name, 3);
+
 
     if (is10) {
       var h10i = isRec ? rI.validHits : pI.totalHits;
@@ -3031,6 +3357,7 @@ function exportExcelWorkbook(stage) {
     s4Rows += '<row r="' + ir4 + '" ht="19" customHeight="1">' + rowInd + '</row>';
   }
 
+
   var merges4 = [
     'A1:N1',
     'A2:H2',
@@ -3046,6 +3373,7 @@ function exportExcelWorkbook(stage) {
   var drawing2Xml = buildChartDrawingXml(9, 3, 15, 16, 'rId1');
   var sheet4Xml = buildWorksheetXml(s4Rows, [26,14,13,13,14,16,16,22,3,12,12,12,12,12], merges4, 'rId1');
 
+
   // ==================== ABA 5: Registros Fotográficos (Fotos Reais Ancoradas) ====================
   var s5Rows = '';
   s5Rows += '<row r="1" ht="24" customHeight="1">' + cellStr(1, 1, 'REGISTROS FOTOGRÁFICOS DOS CARTÕES-RESPOSTA PARA AUDITORIA • ' + state.classTitle.toUpperCase(), 1) + '</row>';
@@ -3054,9 +3382,11 @@ function exportExcelWorkbook(stage) {
   for (var c5 = 0; c5 < h5.length; c5++) r5Hdr += cellStr(c5 + 1, 2, h5[c5], 2);
   s5Rows += '<row r="2" ht="24" customHeight="1">' + r5Hdr + '</row>';
 
+
   var mediaFiles = [];
   var photoRels = '';
   var photoAnchors = [];
+
 
   for (var ip = 0; ip < N; ip++) {
     var rp = ip + 3;
@@ -3067,9 +3397,11 @@ function exportExcelWorkbook(stage) {
     var photoB64 = isRec ? stP.recPhoto : stP.pr1Photo;
     var alertsP = isRec ? stP.recAlerts : stP.pr1Alerts;
 
+
     var seqStr = ansP.map(function(v, idx) {
       return 'Q' + (idx + 1 < 10 ? '0' : '') + (idx + 1) + ':' + (v || '-');
     }).join(' | ');
+
 
     var gradesStr = is10
       ? ((state.singleSubject || 'Nota') + ': ' + fmt1(isRec ? rP.finalGrades[0] : pP.finalGrades[0]))
@@ -3078,9 +3410,11 @@ function exportExcelWorkbook(stage) {
           return d.code + ': ' + fmt1(gVal);
         }).join(' | ');
 
+
     var audP = (alertsP && alertsP.length) ? alertsP.join('; ') : 'Conferido';
     var hasImg = Boolean(photoB64 && photoB64.indexOf('data:image/') === 0);
     var rowH = hasImg ? 155 : 28;
+
 
     var rx5 = cellNum(1, rp, ip + 1, 4)
       + cellStr(2, rp, stP.name, 3)
@@ -3089,6 +3423,7 @@ function exportExcelWorkbook(stage) {
       + cellStr(5, rp, audP, audP === 'Conferido' ? 11 : 12)
       + cellStr(6, rp, hasImg ? '' : 'Sem foto (lançado via teclado)', 4);
     s5Rows += '<row r="' + rp + '" ht="' + rowH + '" customHeight="1">' + rx5 + '</row>';
+
 
     if (hasImg) {
       var imgIdx = mediaFiles.length + 1;
@@ -3100,8 +3435,10 @@ function exportExcelWorkbook(stage) {
     }
   }
 
+
   var hasPhotos = photoAnchors.length > 0;
   var sheet5Xml = buildWorksheetXml(s5Rows, [8, 26, 38, 24, 18, 36], ['A1:F1'], hasPhotos ? 'rId1' : null);
+
 
   // ==================== EMPACOTAMENTO OOXML (.XLSX) ====================
   var contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
@@ -3123,10 +3460,12 @@ function exportExcelWorkbook(stage) {
     +   (hasPhotos ? '<Override PartName="/xl/drawings/drawing3.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/>' : '')
     + '</Types>';
 
+
   var rootRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
     + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
     +   '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>'
     + '</Relationships>';
+
 
   var workbookXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
     + '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
@@ -3139,6 +3478,7 @@ function exportExcelWorkbook(stage) {
     +   '</sheets>'
     + '</workbook>';
 
+
   var wbRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
     + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
     +   '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>'
@@ -3149,25 +3489,30 @@ function exportExcelWorkbook(stage) {
     +   '<Relationship Id="rId6" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>'
     + '</Relationships>';
 
+
   var sheet3Rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
     + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
     +   '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/drawing" Target="../drawings/drawing1.xml"/>'
     + '</Relationships>';
+
 
   var sheet4Rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
     + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
     +   '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/drawing" Target="../drawings/drawing2.xml"/>'
     + '</Relationships>';
 
+
   var draw1Rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
     + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
     +   '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/chart" Target="../charts/chart1.xml"/>'
     + '</Relationships>';
 
+
   var draw2Rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
     + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
     +   '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/chart" Target="../charts/chart2.xml"/>'
     + '</Relationships>';
+
 
   var zipEntries = [
     { name: '[Content_Types].xml', data: strToUtf8(contentTypes) },
@@ -3190,6 +3535,7 @@ function exportExcelWorkbook(stage) {
     { name: 'xl/drawings/_rels/drawing2.xml.rels', data: strToUtf8(draw2Rels) }
   ];
 
+
   if (hasPhotos) {
     var sheet5Rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
       + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
@@ -3207,10 +3553,12 @@ function exportExcelWorkbook(stage) {
     for (var mf = 0; mf < mediaFiles.length; mf++) zipEntries.push(mediaFiles[mf]);
   }
 
+
   var blob = buildZipBlob(zipEntries);
   var fnameOut = isRec
     ? 'Correcao_Flash_Recuperacao_2_0_5Abas.xlsx'
     : (is10 ? ('Correcao_Flash_' + (state.singleSubject || 'Disciplina').replace(/\s+/g, '_') + '_' + numQ + 'Q_5Abas.xlsx') : 'Correcao_Flash_PR1_5Abas.xlsx');
+
 
   var a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -3219,8 +3567,10 @@ function exportExcelWorkbook(stage) {
   a.click();
   document.body.removeChild(a);
 
+
   showMsg('exportMsg', '✅ Arquivo <strong>' + fnameOut + '</strong> gerado com 5 abas, fórmulas, 2 gráficos e <strong>' + mediaFiles.length + ' foto(s) ancorada(s)</strong>!', 'ok');
 }
+
 
 function exportTriExcel() {
   var tri = computeTRIData();
@@ -3232,12 +3582,13 @@ function exportTriExcel() {
   var items = tri.items;
   var scores = tri.scores;
 
-  // Aba 1: Simulação TRI
+
   var s1 = '<row r="1" ht="24" customHeight="1">' + cellStr(1, 1, 'SIMULAÇÃO TRI ENEM (MODELO 3PL) vs. NOTA CLÁSSICA (TCT) • ' + state.classTitle.toUpperCase(), 1) + '</row>';
   var cols1 = ['Rank TRI','Rank TCT','Estudante','Acertos','Nota Clássica (TCT)','Proficiência (θ)','Erro Padrão EP(θ)','Nota TRI (0-10)','Diferença (TRI - TCT)','Escala ENEM (500±100)','Auditoria Visual'];
   var h1 = '';
   for (var c = 0; c < cols1.length; c++) h1 += cellStr(c + 1, 2, cols1[c], 2);
   s1 += '<row r="2" ht="26" customHeight="1">' + h1 + '</row>';
+
 
   for (var i = 0; i < scores.length; i++) {
     var r = i + 3;
@@ -3269,12 +3620,13 @@ function exportTriExcel() {
   var drawTriXml = buildChartDrawingXml(0, scores.length + 4, 8, scores.length + 20, 'rId1');
   var sheet1Xml = buildWorksheetXml(s1, [10,10,28,10,15,15,16,14,16,18,18], ['A1:K1'], 'rId1');
 
-  // Aba 2: Calibração dos Itens
+
   var s2 = '<row r="1" ht="24" customHeight="1">' + cellStr(1, 1, 'CALIBRAÇÃO EMPÍRICA DOS ITENS (MODELO LOGÍSTICO 3PL)', 1) + '</row>';
   var cols2 = ['Questão','Disciplina','Gabarito','Acertos','% Acerto','Parâmetro a (Discrim.)','Parâmetro b (Dific.)','Parâmetro c (Chute)','Diagnóstico Pedagógico'];
   var h2 = '';
   for (var c2 = 0; c2 < cols2.length; c2++) h2 += cellStr(c2 + 1, 2, cols2[c2], 2);
   s2 += '<row r="2" ht="24" customHeight="1">' + h2 + '</row>';
+
 
   for (var j = 0; j < items.length; j++) {
     var r2 = j + 3;
@@ -3295,7 +3647,7 @@ function exportTriExcel() {
   }
   var sheet2Xml = buildWorksheetXml(s2, [10,16,10,10,11,18,16,16,32], ['A1:I1'], null);
 
-  // Aba 3: Matriz de Respostas
+
   var s3 = '<row r="1" ht="24" customHeight="1">' + cellStr(1, 1, 'MATRIZ DE RESPOSTAS LIDAS E ESCORES BINÁRIOS (0 / 1)', 1) + '</row>';
   var h3 = cellStr(1, 2, 'Estudante', 2);
   for (var q = 0; q < numQ; q++) h3 += cellStr(q + 2, 2, 'Q' + (q + 1 < 10 ? '0' : '') + (q + 1), 2);
@@ -3313,7 +3665,7 @@ function exportTriExcel() {
   }
   var sheet3Xml = buildWorksheetXml(s3, [28].concat(Array(numQ).fill(10)), ['A1:' + colLetter(numQ + 1) + '1'], null);
 
-  // Aba 4: Metodologia e Fórmulas
+
   var s4 = '<row r="1" ht="24" customHeight="1">' + cellStr(1, 1, 'METODOLOGIA PSICOMÉTRICA TRI (MODELO ENEM 3PL)', 1) + '</row>'
     + '<row r="3" ht="20" customHeight="1">' + cellStr(1, 3, 'Parâmetro / Etapa', 2) + cellStr(2, 3, 'Especificação Técnica Aplicada', 2) + '</row>'
     + '<row r="4" ht="22" customHeight="1">' + cellStr(1, 4, 'Modelo Matemático', 3) + cellStr(2, 4, 'Modelo Logístico de 3 Parâmetros (3PL): P(U_ij = 1 | θ_i) = c_j + (1 - c_j) / (1 + exp(-D * a_j * (θ_i - b_j)))', 3) + '</row>'
@@ -3323,6 +3675,7 @@ function exportTriExcel() {
     + '<row r="8" ht="22" customHeight="1">' + cellStr(1, 8, 'Escala ENEM', 3) + cellStr(2, 8, 'Nota ENEM = 500 + (100 * θ_i) | Escala 0 a 10 = clamp(5,0 + 2,5 * θ_i; 0; 10)', 3) + '</row>'
     + '<row r="10" ht="22" customHeight="1">' + cellStr(1, 10, 'Idealizado por Prof. Renato C Rocha - Todos os direitos reservados', 13) + '</row>';
   var sheet4Xml = buildWorksheetXml(s4, [26, 85], ['A1:B1', 'A10:B10'], null);
+
 
   var contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
     + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
@@ -3338,10 +3691,12 @@ function exportTriExcel() {
     +   '<Override PartName="/xl/drawings/drawing1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/>'
     + '</Types>';
 
+
   var rootRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
     + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
     +   '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>'
     + '</Relationships>';
+
 
   var workbookXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
     + '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
@@ -3353,6 +3708,7 @@ function exportTriExcel() {
     +   '</sheets>'
     + '</workbook>';
 
+
   var wbRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
     + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
     +   '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>'
@@ -3362,15 +3718,18 @@ function exportTriExcel() {
     +   '<Relationship Id="rId5" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>'
     + '</Relationships>';
 
+
   var sheet1Rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
     + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
     +   '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/drawing" Target="../drawings/drawing1.xml"/>'
     + '</Relationships>';
 
+
   var draw1Rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
     + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
     +   '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/chart" Target="../charts/chart1.xml"/>'
     + '</Relationships>';
+
 
   var blob = buildZipBlob([
     { name: '[Content_Types].xml', data: strToUtf8(contentTypes) },
@@ -3388,6 +3747,7 @@ function exportTriExcel() {
     { name: 'xl/drawings/_rels/drawing1.xml.rels', data: strToUtf8(draw1Rels) }
   ]);
 
+
   var a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = 'Correcao_Flash_Simulacao_TRI_ENEM.xlsx';
@@ -3396,6 +3756,7 @@ function exportTriExcel() {
   document.body.removeChild(a);
   showMsg('exportMsg', '✅ Planilha <strong>Correcao_Flash_Simulacao_TRI_ENEM.xlsx</strong> gerada com 4 abas e gráfico comparativo!', 'ok');
 }
+
 
 // ==================== CSV, TSV & BACKUP JSON ====================
 function buildExportTable() {
@@ -3407,6 +3768,7 @@ function buildExportTable() {
       triMap[state.triCache.scores[t].name] = state.triCache.scores[t];
     }
   }
+
 
   if (is10) {
     var subj = state.singleSubject || 'Disciplina';
@@ -3426,6 +3788,7 @@ function buildExportTable() {
     return { headers: headers, rows: rows, filename: 'correcao_flash_' + subj.toLowerCase().replace(/\s+/g, '_') + '_' + numQ + 'q.csv' };
   }
 
+
   var headers12 = ['Estudante','Acertos_PR1','Geral_PR1','PR1_BIO','PR1_FIS','PR1_MAT','PR1_QUI','Final_BIO','Final_FIS','Final_MAT','Final_QUI','TRI_ENEM','TRI_0a10'];
   var rows12 = state.students.map(function(st) {
     var p = calcRegular(st);
@@ -3440,6 +3803,7 @@ function buildExportTable() {
   });
   return { headers: headers12, rows: rows12, filename: 'correcao_flash_multidisciplinar_12q.csv' };
 }
+
 
 function downloadCSV() {
   var exp = buildExportTable();
@@ -3456,6 +3820,7 @@ function downloadCSV() {
   showMsg('exportMsg', '✅ Planilha CSV <strong>' + exp.filename + '</strong> baixada!', 'ok');
 }
 
+
 function copyTSV() {
   var exp = buildExportTable();
   var tsv = [exp.headers.join('\t')].concat(exp.rows.map(function(r) { return r.join('\t'); })).join('\n');
@@ -3470,6 +3835,7 @@ function copyTSV() {
   }
 }
 
+
 function exportBackupJSON() {
   var payload = Object.assign({ autoria: 'Idealizado por Prof. Renato C Rocha - Todos os direitos reservados' }, state);
   var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -3481,6 +3847,7 @@ function exportBackupJSON() {
   document.body.removeChild(a);
   showMsg('exportMsg', '✅ Backup JSON (com notas e fotos) exportado!', 'ok');
 }
+
 
 function importBackupJSON(evt) {
   var file = evt.target.files && evt.target.files[0];
@@ -3513,6 +3880,7 @@ function importBackupJSON(evt) {
   reader.readAsText(file);
 }
 
+
 function resetAllData() {
   if (!confirm('Deseja realmente apagar todos os gabaritos, notas e fotos desta turma?')) return;
   safeStorage.removeItem(STORAGE_KEY);
@@ -3523,6 +3891,7 @@ function resetAllData() {
   initUI();
   showMsg('exportMsg', '✅ Dados da turma zerados.', 'info');
 }
+
 
 // ==================== INICIALIZAÇÃO ====================
 function initUI() {
@@ -3541,6 +3910,7 @@ function initUI() {
   renderKeypad('pr1');
   renderKeypad('rec');
 }
+
 
 loadState();
 initUI();
