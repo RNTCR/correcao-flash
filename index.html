@@ -2557,18 +2557,23 @@ function buildChartDrawingXml(fromCol, fromRow, toCol, toRow, chartRid) {
 
 function buildPhotoDrawingXml(anchors) {
   var body = '';
+  var imgW = 2286000;
+  var imgH = 1828800;
   for (var i = 0; i < anchors.length; i++) {
     var a = anchors[i];
-    body += '<xdr:twoCellAnchor editAs="oneCell">'
+    body += '<xdr:oneCellAnchor>'
       + '<xdr:from><xdr:col>' + a.colIdx0 + '</xdr:col><xdr:colOff>38100</xdr:colOff><xdr:row>' + a.rowIdx0 + '</xdr:row><xdr:rowOff>38100</xdr:rowOff></xdr:from>'
-      + '<xdr:to><xdr:col>' + (a.colIdx0 + 1) + '</xdr:col><xdr:colOff>-38100</xdr:colOff><xdr:row>' + (a.rowIdx0 + 1) + '</xdr:row><xdr:rowOff>-38100</xdr:rowOff></xdr:to>'
+      + '<xdr:ext cx="' + imgW + '" cy="' + imgH + '"/>'
       + '<xdr:pic>'
       +   '<xdr:nvPicPr><xdr:cNvPr id="' + (i + 10) + '" name="Cartao_' + (i + 1) + '"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr>'
-      +   '<xdr:blipFill><a:blip r:embed="' + a.rid + '"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill>'
-      +   '<xdr:spPr><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr>'
+      +   '<xdr:blipFill><a:blip r:embed="' + a.rid + '" cstate="print"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill>'
+      +   '<xdr:spPr>'
+      +     '<a:xfrm><a:off x="0" y="0"/><a:ext cx="' + imgW + '" cy="' + imgH + '"/></a:xfrm>'
+      +     '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>'
+      +   '</xdr:spPr>'
       + '</xdr:pic>'
       + '<xdr:clientData/>'
-      + '</xdr:twoCellAnchor>';
+      + '</xdr:oneCellAnchor>';
   }
   return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
     + '<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
