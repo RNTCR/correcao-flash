@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#064e3b">
-<title>Correção Flash • v1.2 (Excel 5 Abas, Gráficos & Fotos)</title>
+<title>Correção Flash • v1.4 (Excel 5 Abas, Gráficos & Fotos)</title>
 <style>
   :root {
     --forest: #064e3b;
@@ -284,7 +284,7 @@
   .app-footer {
     text-align: center;
     padding: 14px 12px 6px 12px;
-    font-size: 8px;
+    font-size: 11.5px;
     font-weight: 700;
     color: var(--forest-mid);
   }
@@ -334,7 +334,7 @@
     </div>
   </div>
   <div class="top-actions">
-    <span class="ver-pill">v1.2</span>
+    <span class="ver-pill">v1.4</span>
     <button type="button" class="help-btn" onclick="openHelpModal()" title="Ajuda e Regras">?</button>
   </div>
 </header>
@@ -744,7 +744,7 @@
 <div class="modal-backdrop" id="helpModal">
   <div class="modal-sheet">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-      <h3 class="card-title">Correção Flash • v1.2</h3>
+      <h3 class="card-title">Correção Flash • v1.4</h3>
       <button type="button" class="btn btn-soft btn-sm" onclick="closeHelpModal()">✕ Fechar</button>
     </div>
     <div style="font-size:13px;color:var(--text);line-height:1.5;">
@@ -778,7 +778,7 @@ var safeStorage = {
 };
 
 // ==================== CONSTANTES CALIBRADAS DOS PDFS OFICIAIS ====================
-var STORAGE_KEY = 'correcao_flash_v1_2';
+var STORAGE_KEY = 'correcao_flash_v1_4';
 var DISCIPLINES = [
   { code: 'BIO', name: 'Biologia', range: 'Q01–Q03', start: 0 },
   { code: 'FIS', name: 'Física', range: 'Q04–Q06', start: 3 },
@@ -845,7 +845,7 @@ function saveState() {
 
 function loadState() {
   try {
-    var raw = safeStorage.getItem(STORAGE_KEY) || safeStorage.getItem('correcao_flash_v1_1');
+    var raw = safeStorage.getItem(STORAGE_KEY) || safeStorage.getItem('correcao_flash_v1_2') || safeStorage.getItem('correcao_flash_v1_1');
     if (raw) {
       var parsed = JSON.parse(raw);
       if (parsed && typeof parsed === 'object') {
@@ -1234,25 +1234,9 @@ function calcRecovery(student) {
   var validHits = 0;
   var validQ = 0;
   for (var b1 = 0; b1 < 4; b1++) {
-    if (mandatory[b1]) {
+    if (!locked[b1] && (mandatory[b1] || recBlockMarked[b1])) {
       validHits += recBlockHits[b1];
       validQ += 3;
-    }
-  }
-
-  for (var b2 = 0; b2 < 4; b2++) {
-    if (optional[b2] && recBlockMarked[b2]) {
-      if (validQ === 0) {
-        validHits += recBlockHits[b2];
-        validQ += 3;
-      } else {
-        var curRatio = validHits / validQ;
-        var newRatio = (validHits + recBlockHits[b2]) / (validQ + 3);
-        if (newRatio >= curRatio) {
-          validHits += recBlockHits[b2];
-          validQ += 3;
-        }
-      }
     }
   }
 
@@ -2573,20 +2557,15 @@ function buildChartDrawingXml(fromCol, fromRow, toCol, toRow, chartRid) {
 
 function buildPhotoDrawingXml(anchors) {
   var body = '';
-  var imgW = 2286000; // ~240 px em EMUs
-  var imgH = 1828800; // ~192 px em EMUs
   for (var i = 0; i < anchors.length; i++) {
     var a = anchors[i];
     body += '<xdr:twoCellAnchor editAs="oneCell">'
       + '<xdr:from><xdr:col>' + a.colIdx0 + '</xdr:col><xdr:colOff>38100</xdr:colOff><xdr:row>' + a.rowIdx0 + '</xdr:row><xdr:rowOff>38100</xdr:rowOff></xdr:from>'
-      + '<xdr:to><xdr:col>' + a.colIdx0 + '</xdr:col><xdr:colOff>' + (38100 + imgW) + '</xdr:colOff><xdr:row>' + a.rowIdx0 + '</xdr:row><xdr:rowOff>' + (38100 + imgH) + '</xdr:rowOff></xdr:to>'
+      + '<xdr:to><xdr:col>' + (a.colIdx0 + 1) + '</xdr:col><xdr:colOff>-38100</xdr:colOff><xdr:row>' + (a.rowIdx0 + 1) + '</xdr:row><xdr:rowOff>-38100</xdr:rowOff></xdr:to>'
       + '<xdr:pic>'
       +   '<xdr:nvPicPr><xdr:cNvPr id="' + (i + 10) + '" name="Cartao_' + (i + 1) + '"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr>'
       +   '<xdr:blipFill><a:blip r:embed="' + a.rid + '"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill>'
-      +   '<xdr:spPr>'
-      +     '<a:xfrm><a:off x="0" y="0"/><a:ext cx="' + imgW + '" cy="' + imgH + '"/></a:xfrm>'
-      +     '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>'
-      +   '</xdr:spPr>'
+      +   '<xdr:spPr><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr>'
       + '</xdr:pic>'
       + '<xdr:clientData/>'
       + '</xdr:twoCellAnchor>';
@@ -3491,7 +3470,7 @@ function exportBackupJSON() {
   var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   var a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'backup_correcao_flash_v1_2.json';
+  a.download = 'backup_correcao_flash_v1_4.json';
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
